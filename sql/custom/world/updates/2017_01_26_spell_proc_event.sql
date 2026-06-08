@@ -1,0 +1,1 @@
+INSERT INTO `spell_proc_event` (`entry`, `procEx`) VALUES ('58877', '1027');

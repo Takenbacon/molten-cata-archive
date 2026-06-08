@@ -1,0 +1,2 @@
+-- [SQL] Generic - Removed gossip for 5174 creatures that should not have it
+UPDATE `creature_template` SET `npcflag` = `npcflag`&~'1' WHERE `gossip_menu_id` = '0' AND `ScriptName` = '' AND `npcflag` = `npcflag`|'1';

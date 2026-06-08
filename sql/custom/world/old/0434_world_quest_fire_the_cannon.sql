@@ -1,0 +1,3 @@
+-- [SQL] [Kysio's report] Quests - Fire the Cannon fixed
+UPDATE `creature_template` SET `minlevel` = '85', `faction_A` = '2147', `faction_H` = '2147', `mindmg` = '550', `maxdmg` = '950', `attackpower` = '36', `dmg_multiplier` = '7', `unit_class` = '2', `unit_flags` = '32768', `type_flags` = '2147483648', `WDBVerified` = '15595' WHERE `entry` = '46785';
+UPDATE `creature` SET `phaseMask` = '1' WHERE `id` = '46785';

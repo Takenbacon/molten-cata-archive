@@ -1,0 +1,2 @@
+ ALTER TABLE `gm_surveys`
+     ADD COLUMN `ticketId` INT UNSIGNED NOT NULL DEFAULT '0' AFTER `id`;

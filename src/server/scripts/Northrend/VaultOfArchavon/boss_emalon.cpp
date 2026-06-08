@@ -1,0 +1,225 @@
+/*
+ * Copyright (C) 2008-2015 TrinityCore <http://www.trinitycore.org/>
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the
+ * Free Software Foundation; either version 2 of the License, or (at your
+ * option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "ScriptedCreature.h"
+#include "vault_of_archavon.h"
+
+enum Spells
+{
+    SPELL_OVERCHARGE            = 64218,    // Cast every 45 sec on a random Tempest Minion
+    SPELL_BERSERK               = 26662,
+
+    SPELL_SHOCK                 = 64363,
+    SPELL_OVERCHARGED           = 64217,
+    SPELL_OVERCHARGED_BLAST     = 64219,    // Cast when Overcharged reaches 10 stacks. Mob dies after that
+    SPELL_CHAIN_LIGHTNING       = 64213,
+    SPELL_LIGHTNING_NOVA        = 64216
+};
+
+enum Emotes
+{
+    EMOTE_OVERCHARGE            = 0,
+    EMOTE_MINION_RESPAWN        = 1,
+    EMOTE_BERSERK               = 2
+};
+
+enum Events
+{
+    EVENT_CHAIN_LIGHTNING       = 1,
+    EVENT_LIGHTNING_NOVA        = 2,
+    EVENT_OVERCHARGE            = 3,
+    EVENT_BERSERK               = 4,
+    EVENT_SHOCK                 = 5,
+};
+
+enum Npcs
+{
+    NPC_TEMPEST_MINION          = 33998
+};
+
+enum Misc
+{
+    MAX_TEMPEST_MINIONS         = 4
+};
+
+Position const TempestMinions[MAX_TEMPEST_MINIONS] =
+{
+    {-203.980103f, -281.287720f, 91.650223f, 1.598807f},
+    {-233.489410f, -281.139282f, 91.652412f, 1.598807f},
+    {-233.267578f, -297.104645f, 91.681915f, 1.598807f},
+    {-203.842529f, -297.097015f, 91.745163f, 1.598807f}
+};
+
+/*######
+##  Emalon the Storm Watcher
+######*/
+class boss_emalon : public CreatureScript
+{
+    public:
+        boss_emalon() : CreatureScript("boss_emalon") { }
+
+        struct boss_emalonAI : public BossAI
+        {
+            boss_emalonAI(Creature* creature) : BossAI(creature, DATA_EMALON) { }
+
+            void Reset() override
+            {
+                _Reset();
+
+                for (uint8 i = 0; i < MAX_TEMPEST_MINIONS; ++i)
+                    me->SummonCreature(NPC_TEMPEST_MINION, TempestMinions[i], TEMPSUMMON_CORPSE_DESPAWN, 0);
+            }
+
+            void JustSummoned(Creature* summoned) override
+            {
+                BossAI::JustSummoned(summoned);
+
+                // AttackStart has NULL-check for victim
+                if (summoned->IsAIEnabled())
+                {
+                    summoned->AI()->AttackStart(me->GetVictim());
+
+                    if (me->IsInCombat())
+                        Talk(EMOTE_MINION_RESPAWN);
+                }
+            }
+
+            void SummonedCreatureDespawn(Creature* summoned) override
+            {
+                summons.Despawn(summoned);
+
+                if (me->IsInCombat())
+                    me->SummonCreature(NPC_TEMPEST_MINION, me->GetPosition(), TEMPSUMMON_CORPSE_DESPAWN, 0);
+            }
+
+            void EnterCombat(Unit* who) override
+            {
+                events.ScheduleEvent(EVENT_CHAIN_LIGHTNING, 5000);
+                events.ScheduleEvent(EVENT_LIGHTNING_NOVA, 40000);
+                events.ScheduleEvent(EVENT_BERSERK, 360000);
+                events.ScheduleEvent(EVENT_OVERCHARGE, 45000);
+
+                _EnterCombat();
+            }
+
+            void ExecuteEvent(uint32 eventId) override
+            {
+                switch (eventId)
+                {
+                    case EVENT_CHAIN_LIGHTNING:
+                        if (Unit* target = SelectTarget(SELECT_TARGET_RANDOM, 0))
+                            DoCast(target, SPELL_CHAIN_LIGHTNING);
+                        events.ScheduleEvent(EVENT_CHAIN_LIGHTNING, 25000);
+                        break;
+                    case EVENT_LIGHTNING_NOVA:
+                        DoCastAOE(SPELL_LIGHTNING_NOVA);
+                        events.ScheduleEvent(EVENT_LIGHTNING_NOVA, 40000);
+                        break;
+                    case EVENT_OVERCHARGE:
+                        DoCast(SPELL_OVERCHARGE);
+                        Talk(EMOTE_OVERCHARGE);
+                        events.ScheduleEvent(EVENT_OVERCHARGE, 45000);
+                        break;
+                    case EVENT_BERSERK:
+                        DoCast(me, SPELL_BERSERK);
+                        Talk(EMOTE_BERSERK);
+                        break;
+                }
+            }
+        };
+
+        CreatureAI* GetAI(Creature* creature) const override
+        {
+            return new boss_emalonAI(creature);
+        }
+};
+
+/*######
+##  Tempest Minion
+######*/
+class npc_tempest_minion : public CreatureScript
+{
+    public:
+        npc_tempest_minion() : CreatureScript("npc_tempest_minion") { }
+
+        struct npc_tempest_minionAI : public ScriptedAI
+        {
+            npc_tempest_minionAI(Creature* creature) : ScriptedAI(creature) { }
+
+            void Reset() override
+            {
+                events.Reset();
+            }
+
+            void SpellHit(Unit* /*caster*/, const SpellInfo* spell) override
+            {
+                if (spell->Id == SPELL_OVERCHARGED)
+                {
+                    if (Aura const* overchargedAura = me->GetAura(SPELL_OVERCHARGED))
+                        if (overchargedAura->GetStackAmount() == 10)
+                        {
+                            DoCast(me, SPELL_OVERCHARGED_BLAST);
+                            Talk(EMOTE_MINION_RESPAWN);
+                            me->RemoveAurasDueToSpell(SPELL_OVERCHARGE);
+                            me->SetReactState(REACT_PASSIVE);
+                            me->DespawnOrUnsummon(2000);
+                        }
+                }
+            }
+
+            void EnterCombat(Unit* who) override
+            {
+                me->CallForHelp(40.0f);
+                events.ScheduleEvent(EVENT_SHOCK, 20000);
+            }
+
+            void UpdateAI(uint32 diff) override
+            {
+                //Return since we have no target
+                if (!UpdateVictim())
+                    return;
+
+                events.Update(diff);
+
+                if (me->HasUnitState(UNIT_STATE_CASTING))
+                    return;
+
+                if (events.ExecuteEvent() == EVENT_SHOCK)
+                {
+                    DoCastVictim(SPELL_SHOCK);
+                    events.ScheduleEvent(EVENT_SHOCK, 20000);
+                }
+
+                if (me->GetReactState() != REACT_PASSIVE)
+                    DoMeleeAttackIfReady();
+            }
+
+        private:
+            EventMap events;
+        };
+
+        CreatureAI* GetAI(Creature* creature) const override
+        {
+            return GetInstanceAI<npc_tempest_minionAI>(creature);
+        }
+};
+
+void AddSC_boss_emalon()
+{
+    new boss_emalon();
+    new npc_tempest_minion();
+}

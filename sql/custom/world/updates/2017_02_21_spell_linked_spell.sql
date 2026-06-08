@@ -1,0 +1,1 @@
+DELETE FROM spell_linked_spell WHERE spell_effect IN(72752, 72757);

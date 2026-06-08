@@ -1,0 +1,2 @@
+-- Quests - Rut'theran Village, The Battle for Gilneas City, Slowing the Inevitable, Never Trust a Big Barb and a Smile, Endgame have been set to auto-complete again, but will be scripted soon
+UPDATE `quest_template` SET `Method` = '0' WHERE `Id` IN ('14434', '24904', '24920', '25165', '26706');

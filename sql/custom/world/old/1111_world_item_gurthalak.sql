@@ -1,0 +1,11 @@
+DELETE FROM `spell_proc_event` WHERE `entry` IN (109841,109839,107810);
+INSERT INTO `spell_proc_event` (`entry`, `procFlags`, `CustomChance`) VALUES
+(109841, 0x00000014, 2),
+(109839, 0x00000014, 2),
+(107810, 0x00000014, 2);
+
+DELETE FROM `creature_template` WHERE `entry` IN (58078,58077,57220);
+INSERT INTO `creature_template` (`entry`,`difficulty_entry_1`,`difficulty_entry_2`,`difficulty_entry_3`,`KillCredit1`,`KillCredit2`,`modelid1`,`modelid2`,`modelid3`,`modelid4`,`name`,`subname`,`IconName`,`gossip_menu_id`,`minlevel`,`maxlevel`,`exp`,`faction_A`,`faction_H`,`npcflag`,`speed_walk`,`speed_run`,`scale`,`rank`,`mindmg`,`maxdmg`,`dmgschool`,`attackpower`,`dmg_multiplier`,`baseattacktime`,`rangeattacktime`,`unit_class`,`unit_flags`,`unit_flags2`,`dynamicflags`,`family`,`trainer_type`,`trainer_class`,`trainer_race`,`minrangedmg`,`maxrangedmg`,`rangedattackpower`,`type`,`type_flags`,`lootid`,`pickpocketloot`,`skinloot`,`resistance1`,`resistance2`,`resistance3`,`resistance4`,`resistance5`,`resistance6`,`spell1`,`spell2`,`spell3`,`spell4`,`spell5`,`spell6`,`spell7`,`spell8`,`PetSpellDataId`,`VehicleId`,`mingold`,`maxgold`,`AIName`,`MovementType`,`InhabitType`,`HoverHeight`,`Health_mod`,`Mana_mod`,`Armor_mod`,`RacialLeader`,`questItem1`,`questItem2`,`questItem3`,`questItem4`,`questItem5`,`questItem6`,`movementId`,`RegenHealth`,`mechanic_immune_mask`,`flags_extra`,`ScriptName`,`WDBVerified`) VALUES
+(57220,0,0,0,0,0,33547,0,0,0,"Tentacle of the Old Ones","","",0,1,1,0,35,35,0,1,1.14286,3,0,0,0,0,0,1,0,0,1,0,2048,4,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,52586,0,0,0,0,0,0,0,0,0,0,0,"",0,3,1,0.2,1,1,0,0,0,0,0,0,0,55,1,650854271,64,"npc_item_tentacle_of_old_one",15595),
+(58077,0,0,0,0,0,33547,0,0,0,"Tentacle of the Old Ones","","",0,1,1,0,35,35,0,1,1.14286,3,0,0,0,0,0,1,0,0,1,0,2048,12,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,52586,0,0,0,0,0,0,0,0,0,0,0,"",0,3,1,0.2,1,1,0,0,0,0,0,0,0,55,1,650854271,64,"npc_item_tentacle_of_old_one",15595),
+(58078,0,0,0,0,0,33547,0,0,0,"Tentacle of the Old Ones","","",0,1,1,0,35,35,0,1,1.14286,3,0,0,0,0,0,1,0,0,1,0,2048,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,52586,0,0,0,0,0,0,0,0,0,0,0,"",0,3,1,0.2,1,1,0,0,0,0,0,0,0,55,1,650854271,64,"npc_item_tentacle_of_old_one",15595);

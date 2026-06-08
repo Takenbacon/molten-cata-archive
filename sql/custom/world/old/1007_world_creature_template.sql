@@ -1,0 +1,2 @@
+-- [SQL] [Alex's fix] [14423] Vlagga Freyfeather health and level corrected
+UPDATE `creature_template` SET `minlevel` = 85, `maxlevel` = 85, `exp` = 3, `mindmg` = 9876, `maxdmg` = 12345, `attackpower` = 20000, `dmg_multiplier` = 5 WHERE `entry` = 18930;

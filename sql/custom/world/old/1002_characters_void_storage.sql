@@ -1,0 +1,4 @@
+ALTER TABLE character_void_storage
+  DROP PRIMARY KEY,
+  CHANGE COLUMN item_guid id BIGINT UNSIGNED NOT NULL,
+  ADD PRIMARY KEY (`id`);

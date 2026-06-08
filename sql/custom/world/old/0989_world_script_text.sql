@@ -1,0 +1,2 @@
+-- [SQL] [Ed's report] Instances - The Culling of Stratholme's Arthas will now properly spell "through"
+UPDATE `script_texts` SET `content_default` = "Follow me. I know the way through." WHERE `npc_entry` = 26499 AND `entry` = -1595096;

@@ -1,0 +1,2 @@
+-- [SQL] [Kysio's report] [11063] Professions - Only one Alchemy specialization is now allowed at a time - (TODO: core) upon unlearning specialization core should remove quests 10902, 10905, 10906, 29481, 29482, 29067
+UPDATE `quest_template` SET `ExclusiveGroup` = 10905 WHERE `Id` IN (10902, 10905, 10906, 29481, 29482, 29067);

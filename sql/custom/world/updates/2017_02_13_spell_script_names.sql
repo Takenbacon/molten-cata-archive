@@ -1,0 +1,1 @@
+DELETE FROM `spell_script_names` WHERE (`spell_id`='-2818') AND (`ScriptName`='spell_rog_deadly_poison');

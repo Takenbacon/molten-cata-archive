@@ -1,0 +1,1 @@
+UPDATE creature_template SET faction=3, unit_flags=4, ScriptName="npc_training_dummy", flags_extra=262144, mechanic_immune_mask=32 WHERE entry=12426;

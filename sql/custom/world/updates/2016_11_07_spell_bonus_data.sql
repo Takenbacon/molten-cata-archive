@@ -1,0 +1,2 @@
+REPLACE INTO `spell_bonus_data` VALUES ('88084', '0.275', '0', '0', '0', 'Mirror Image - Arcane Blast');
+REPLACE INTO `spell_bonus_data` VALUES ('88082', '0.338', '0', '0', '0', 'Mirror Image - Fireball');

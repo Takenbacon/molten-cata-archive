@@ -1,0 +1,5 @@
+-- [SQL] [Slava's request] [Internal] Quests - 447 is now autocomplete because crashing
+UPDATE `quest_template` SET `Method` = 2, `Flags` = 0, `SpecialFlags` = 0, `RequiredNpcOrGo1` = 0, `RequiredNpcOrGo2` = 0, `RequiredNpcOrGo3` = 0, `RequiredNpcOrGo4` = 0, `RequiredNpcOrGoCount1` = 0, `RequiredNpcOrGoCount2` = 0, `RequiredNpcOrGoCount3` = 0, `RequiredNpcOrGoCount4` = 0, `ObjectiveText1` = '', `ObjectiveText2` = '', `ObjectiveText3` = '', `ObjectiveText4` = '' WHERE `Id` = 14125;
+
+-- Restore sniff data
+-- UPDATE `quest_template` SET `Method` = 2, `Flags` = 524288, `SpecialFlags` = 4, `RequiredNpcOrGo1` = -201735, `RequiredNpcOrGo2` = -201733, `RequiredNpcOrGo3` = -201734, `RequiredNpcOrGo4` = 37598, `RequiredNpcOrGoCount1` = 1, `RequiredNpcOrGoCount2` = 1, `RequiredNpcOrGoCount3` = 1, `RequiredNpcOrGoCount4` = 1, `ObjectiveText1` = 'Overload the Defective Generator', `ObjectiveText2` = 'Activate the Leaky Stove', `ObjectiveText3` = 'Drop a Cigar on the Flammable Bed', `ObjectiveText4` = 'KTC Headquarters Set Ablaze with Gasbot!' WHERE `Id` = 14125;

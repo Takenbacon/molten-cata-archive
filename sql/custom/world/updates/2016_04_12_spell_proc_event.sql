@@ -1,0 +1,1 @@
+UPDATE `spell_proc_event` SET `procEx`='2' WHERE `entry` IN (109826, 109823,108002);

@@ -1,0 +1,9 @@
+update creature_classlevelstats set basehp3 = 30951 where level = 80;
+update creature_classlevelstats set basehp3 = 37187 where level = 81;
+update creature_classlevelstats set basehp3 = 44679 where level = 82;
+update creature_classlevelstats set basehp3 = 53681 where level = 83;
+update creature_classlevelstats set basehp3 = 64496 where level = 84;
+update creature_classlevelstats set basehp3 = 77490 where level = 85;
+update creature_classlevelstats set basehp3 = 80195 where level = 86;
+update creature_classlevelstats set basehp3 = 82994 where level = 87;
+update creature_classlevelstats set basehp3 = 85892 where level = 88;

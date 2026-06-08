@@ -1,0 +1,2 @@
+-- [SQL] [Internal] Spells - Corrected 31 conditions which had old format
+UPDATE `conditions` SET `ConditionTypeOrReference` = 31, `ConditionValue1` = 3, `SourceGroup` = 1 WHERE `SourceTypeOrReferenceId` = 13 AND `ConditionTypeOrReference` = 18 AND `ConditionValue1` = 1;

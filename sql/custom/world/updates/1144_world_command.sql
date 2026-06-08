@@ -1,0 +1,1 @@
+insert into command values('debug tempsummonInfo', 500, "");

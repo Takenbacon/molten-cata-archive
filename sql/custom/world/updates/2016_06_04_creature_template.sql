@@ -1,0 +1,1 @@
+UPDATE `creature_template` SET `ScriptName`='npc_khadgars_servant' WHERE `entry`='19685';

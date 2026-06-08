@@ -1,0 +1,1 @@
+delete from vehicle_template_accessory where entry = 30204;

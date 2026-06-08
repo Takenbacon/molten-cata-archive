@@ -1,0 +1,17 @@
+-- [SQL] [1859] General - The Fluffy Bunny, Blinking Rules & Regulations, Portals are NOT Garbage Bins!, Orcish / Common Dictionary, Common / Orcish Dictionary, Excerpts from the Journal of Archmage Vargoth books text corrected
+DELETE FROM `page_text` WHERE `entry` IN (3498, 3419, 3461, 3469, 3470, 3471, 3506, 3420, 3421, 3422, 3423, 3424, 3425, 3426);
+INSERT INTO `page_text` (`entry`, `text`, `next_page`, `WDBVerified`) VALUES
+(3419, "The Fluffy Bunny         $BBy Jepetto Joybuzz, Toymaker$B$B<The entire book is covered with large colorful pictures that are accompanied by short sentences.>", 3420, 15595),
+(3420, "Once upon a time there was a bunny.  His name was Fluffy.", 3421, 15595),
+(3421, "All day long he nibbled on flowers.  \"Flowers taste good!\" Fluffy would tell his friend.  $B", 3422, 15595),
+(3422, "His friend's name was Wuffy.  Wuffy was a worg.  $B", 3423, 15595),
+(3423, "Wuffy loved to follow Fluffy around the field, watching him eat.  $B", 3424, 15595),
+(3424, "One day, while Fluffy was nibbling on some yummy grass, Wuffy came right up to him and ate him.  $B", 3425, 15595),
+(3425, "\"Fluffy tastes good!\" Wuffy exclaimed.                                         $B", 3426, 15595),
+(3426, "The moral of the story: Don't be friends with worgs.              $B", 0, 15595),
+(3461, "Short range full-body instant cast teleportations have specific rules and boundaries which must be adhered to at all times. This book is a guideline for proper usage of this travel option, to ensure a safe and expedient teleportation.$B", 3462, 15595),
+(3469, "As you are all well aware, we as an organization make a regular habit of combing the local reaches of the twisting nether for misplaced objects. This has turned up all manner of wayward treasure, from errant magical essences to crackling shards of mystic power to entire suits of armor and powerful weaponry. Increasingly of late, however, we have also begun to turn up garbage and refuse as well.", 3470, 15595),
+(3470, "The sheer vastness of the nether is no excuse for using it as a garbage repository! Your Portal and Teleport spells are a great privilege and responsibility, and carelessly casting the waste from your noontime meals into a portal could have GRAVE CONSEQUENCES for all of Azeroth! Please secure all objects when traveling via portal and report any lost objects to the Kirin Tor council at once. Read the latest edition of \"Thinking with Portals - A Memorandum on Proper Portal Usage\" for all information regarding portal use.", 3471, 15595),
+(3471, "If this problem grows any further out of hand, I will be forced to insist that all portal travelers relinquish their weaponry and personal hygiene supplies before embarking. And the next time my lecture notes appear among the rubbish, I will personally transform the heads of all apprentices into dunce caps!$B$B--Archmage Runeweaver", 0, 15595),
+(3498, "BUR - An aggressively passionate mating call.$BWhat can I do fer ye? - Beer sold here.$BHi - A threatening war cry, especially when accompanied by a wave or bow.$BHow are you? - Was your mother really a reptile?$BKing's Honor, friend! - I'm starving!", 0, 15595),
+(3506, "Entry 1)  First, an introduction.  I am Archmage Vargoth, leader of the first Kirin Tor expedition to Draenor.  We have accompanied Alliance forces through the Dark Portal, and now set up base camp - Kirin\'Var Village - in Farahlon, near the ancestral home of the Laughing Skull clan of orcs.  Such a lovely place!\n", 3507, 15595);

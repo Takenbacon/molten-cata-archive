@@ -1,0 +1,5 @@
+-- [SQL] Quests - Membership Benefits (all versions) will now be considered Monthly
+UPDATE `quest_template` SET `SpecialFlags` = `SpecialFlags`|'1'|'16', `EmoteOnComplete` = '1', `OfferRewardText` = 'The Consortium is well known for taking good care of its friends. At the beginning of each month I''ll have some gems ready for you as payment for your services.$B$BThe quality of the gems you get will depend on how loyal you''ve been to us. Here''s to hoping you do the smart thing and stay with us.' WHERE `Id` IN ('9884','9885','9886','9887');
+UPDATE `quest_template` SET `RequiredMaxRepFaction` = '933', `RequiredMaxRepValue` = '20999' WHERE `Id` = '9884';
+UPDATE `quest_template` SET `RequiredMaxRepFaction` = '933', `RequiredMaxRepValue` = '41999' WHERE `Id` = '9885';
+UPDATE `quest_template` SET `RequiredMaxRepFaction` = '933', `RequiredMaxRepValue` = '8999' WHERE `Id` = '9886';

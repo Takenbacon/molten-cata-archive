@@ -1,0 +1,1 @@
+UPDATE `creature_template` SET `InhabitType` = 4 WHERE `entry` in (54471, 54441, 80012);

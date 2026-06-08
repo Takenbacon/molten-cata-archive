@@ -1,0 +1,2 @@
+update creature_template set flags_extra = flags_extra | 0x00000040 where entry in (46384, 48629, 47014);
+update creature_template set mingold = 0, maxgold = 0, lootid where entry in (46384, 48629, 47014);

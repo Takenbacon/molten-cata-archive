@@ -1,0 +1,2 @@
+-- Now delete PvE items and tokens with iLevel major than 383
+DELETE FROM `npc_vendor` WHERE `item` IN (SELECT `entry` FROM `item_template` WHERE `name` NOT LIKE '%Gladiator\'s%' AND `class` IN ('2', '4', '15') AND `itemlevel` > '383' AND `Flags` != `Flags`|'32768');

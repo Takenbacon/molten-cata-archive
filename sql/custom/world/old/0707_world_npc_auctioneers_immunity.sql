@@ -1,0 +1,2 @@
+-- [SQL] [Internal] Exploits - Make auctioneers immune to mind control to limit hackers trying to teleport them with hack tools
+UPDATE `creature_template` SET `mechanic_immune_mask` = `mechanic_immune_mask`|1 WHERE `npcflag` = `npcflag`|2097152;

@@ -1,0 +1,1 @@
+DELETE FROM `spell_linked_spell` WHERE (`spell_trigger`='31224') AND (`spell_effect`='-31803') AND (`type`='0');

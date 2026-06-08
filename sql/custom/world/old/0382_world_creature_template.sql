@@ -1,0 +1,2 @@
+-- [SQL and c++] [Internal] Make sure Krennan Aranas in Battle for Gilneas City quest uses gossip id from sniff
+UPDATE `creature_template` SET `gossip_menu_id` = '11061', `minlevel` = '10', `maxlevel` = '10', `faction_A` = '2163', `faction_H` = '2163', `mindmg` = '9', `maxdmg` = '15', `attackpower` = '4', `baseattacktime` = '2000', `unit_flags` = '32768' WHERE `entry` = '38553';

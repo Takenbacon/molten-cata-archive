@@ -1,0 +1,1 @@
+UPDATE `creature_template` SET `spell1`='33526', `AIName`='CombatAI' WHERE (`entry`='12473');

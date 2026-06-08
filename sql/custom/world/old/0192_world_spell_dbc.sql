@@ -1,0 +1,1 @@
+ALTER TABLE `spell_dbc` ADD COLUMN `ResearchProjectId` int(11) unsigned NOT NULL DEFAULT '0' AFTER `spellTotemsId`;

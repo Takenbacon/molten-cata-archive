@@ -1,0 +1,1 @@
+DELETE FROM gameobject_template WHERE entry IN (176244, 176357, 177233, 181056);

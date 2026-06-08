@@ -1,0 +1,4 @@
+-- [SQL] [Kysio's report] Death Knight - Quartermaster Ozorg will only sell his gear to Death Knights
+DELETE FROM `conditions` WHERE `SourceGroup` = '28512';
+REPLACE INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `SourceId`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionTarget`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `NegativeCondition`, `ErrorType`, `ErrorTextId`, `ScriptName`, `Comment`)
+SELECT '23',`entry`,`item`,'0','0','15','0','32','0','0','0','0','0','',"Quartermaster Ozorg should sell only to Death Knights" FROM `npc_vendor` WHERE `entry` = '28512';

@@ -1,0 +1,4 @@
+-- Quests - The Battle for Gilneas City and subsequent quests will now work again
+UPDATE `quest_template` SET `Method` = '2' WHERE `Id` = '24904';
+UPDATE `creature_template` SET `ScriptName` = 'npc_worgen_warrior_tbfgc' WHERE `entry` = '38348';
+UPDATE `creature_template` SET `minlevel` = '12', `maxlevel` = '12', `faction_A` = '118', `faction_H` = '118', `mindmg` = '9', `maxdmg` = '15', `attackpower` = '4', `dmg_multiplier` = '46.7', `baseattacktime` = '2000', `unit_flags` = '0', `Health_mod` = '5', `mechanic_immune_mask` = '8388624', `flags_extra` = '0', `WDBVerified` = '15595' WHERE `entry` = '38473';

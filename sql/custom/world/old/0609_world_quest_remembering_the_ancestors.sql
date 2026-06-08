@@ -1,0 +1,28 @@
+-- [SQL] [Implex' report] [10923] Cooking Daily Quests - Remembering the Ancestors fixed
+SET @GO_BLESSED_RICE_CAKES_SMALL := 208818;
+SET @GO_BLESSED_RICE_CAKES_BIG := 208819;
+SET @GO_SHRINE_OF_THE_ANCESTORS := 208825;
+SET @OGUID := 41945;
+UPDATE `gameobject_template` SET `flags` = 4, `questItem1` = 69900, `data1` = `entry`, `WDBVerified` = 15595 WHERE `entry` IN (@GO_BLESSED_RICE_CAKES_SMALL, @GO_BLESSED_RICE_CAKES_BIG);
+DELETE FROM `gameobject` WHERE `id` IN (@GO_BLESSED_RICE_CAKES_SMALL, @GO_BLESSED_RICE_CAKES_BIG, @GO_SHRINE_OF_THE_ANCESTORS);
+INSERT INTO `gameobject` (`guid`, `id`, `map`, `spawnMask`, `phaseMask`, `position_x`, `position_y`, `position_z`, `orientation`, `rotation0`, `rotation1`, `rotation2`, `rotation3`, `spawntimesecs`, `animprogress`, `state`) VALUES
+(@OGUID+0, @GO_BLESSED_RICE_CAKES_SMALL, 1, 1, 1, 9656.12, 2521.5, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+1, @GO_BLESSED_RICE_CAKES_SMALL, 1, 1, 1, 9655.97, 2520.99, 1333.11, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+2, @GO_BLESSED_RICE_CAKES_SMALL, 1, 1, 1, 9655.34, 2521.76, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+3, @GO_BLESSED_RICE_CAKES_SMALL, 1, 1, 1, 9655.31, 2521.21, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+4, @GO_BLESSED_RICE_CAKES_SMALL, 1, 1, 1, 9655.97, 2521.33, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+5, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.62, 2521.87, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+6, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.87, 2522.01, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+7, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.93, 2521.67, 1333.11, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+8, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.71, 2521.59, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+9, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.51, 2521.33, 1333.11, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+10, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9656.23, 2521.31, 1333.11, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+11, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.76, 2521.29, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+12, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9656.09, 2521.79, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+13, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.34, 2521.48, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+14, @GO_BLESSED_RICE_CAKES_BIG, 1, 1, 1, 9655.69, 2521.07, 1333.12, 0, 0, 0, 0, 1, 120, 100, 1),
+(@OGUID+15, @GO_SHRINE_OF_THE_ANCESTORS, 1, 1, 1, 10057, 2118.84, 1329.31, 6.00393, 0, 0, -0.139173, 0.990268, 120, 255, 1);
+DELETE FROM `gameobject_loot_template` WHERE `item` = 69900;
+INSERT INTO `gameobject_loot_template` (`entry`, `item`, `ChanceOrQuestChance`, `lootmode`, `groupid`, `mincountOrRef`, `maxcount`) VALUES
+(@GO_BLESSED_RICE_CAKES_SMALL, 69900, -100, 1, 0, 1, 1),
+(@GO_BLESSED_RICE_CAKES_BIG, 69900, -100, 1, 0, 1, 1);

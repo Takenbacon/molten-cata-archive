@@ -1,0 +1,2 @@
+-- [SQL] [Kaer's report] Npcs - John Shelby faction corrected
+UPDATE `creature_template` SET `faction_A` = '12', `faction_H` = '12', `speed_run` = '1.14286', `mindmg` = '500', `maxdmg` = '750', `attackpower` = '187', `dmg_multiplier` = '35', `unit_class` = '1' WHERE `entry` = '43697';

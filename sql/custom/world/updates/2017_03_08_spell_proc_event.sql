@@ -1,0 +1,1 @@
+UPDATE `spell_proc_event` SET `procEx`='524288' WHERE (`entry`='36032');

@@ -1,0 +1,11 @@
+-- [SQL] [Ed's report] Generic - Mini Tyrael obtained from Tyrael's Hilt will now float at shoulder-level
+-- [SQL] [Internal] Generic - Mini Tyrael obtained from Tyrael's Hilt will now have an AI but can't work until mini-pets become scriptable
+UPDATE `creature_template` SET `AIName` = 'SmartAI', `InhabitType` = '1', `HoverHeight` = '1.5' WHERE `entry` = '29089';
+DELETE FROM `smart_scripts` WHERE `entryorguid`='29089' AND `source_type`='0';
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+('29089', '0', '0', '0', '22', '0', '100', '0', '10', '0', '30000', '50000', '5', '10', '0', '0', '0', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', "Nepenthe-Mini Tyrael - On Dance emote - Dance"),
+('29089', '0', '1', '0', '1', '0', '100', '0', '45000', '50000', '120000', '120000', '5', '12', '0', '0', '0', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', "Nepenthe-Mini Tyrael - OOC timer - Sleep"),
+('29089', '0', '2', '0', '1', '0', '100', '0', '70000', '75000', '180000', '180000', '5', '22', '0', '0', '0', '0', '0', '1', '0', '0', '0', '0', '0', '0', '0', "Nepenthe-Mini Tyrael - OOC timer - Shout");
+DELETE FROM `creature_template_bytes` WHERE `entry` = '29089';
+INSERT INTO `creature_template_bytes` (`entry`, `index`, `bytes`) VALUES
+('29089', '0', '33554432');

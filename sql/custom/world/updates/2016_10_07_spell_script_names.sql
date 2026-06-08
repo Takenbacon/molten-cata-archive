@@ -1,0 +1,1 @@
+REPLACE INTO `spell_script_names` (`spell_id`, `ScriptName`) VALUES ('90361', 'spell_hun_pet_spirit_mend');

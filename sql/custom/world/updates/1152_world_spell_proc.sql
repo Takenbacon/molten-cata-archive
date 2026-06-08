@@ -1,0 +1,5 @@
+DELETE FROM `spell_proc_event` WHERE `entry` IN (107971,109794,109796);
+INSERT INTO `spell_proc_event` (`entry`, `procFlags`, `procEx`) VALUES
+(107971, 0x00010000, 0x0010000),
+(109794, 0x00010000, 0x0010000),
+(109796, 0x00010000, 0x0010000);

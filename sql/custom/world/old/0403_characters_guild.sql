@@ -1,0 +1,1 @@
+ALTER TABLE `guild` ADD COLUMN `cashFlow` BIGINT(20) unsigned NOT NULL DEFAULT '0';

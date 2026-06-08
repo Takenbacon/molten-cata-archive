@@ -1,0 +1,1 @@
+delete from disables where sourceType = 1 and entry = 29801;

@@ -1,0 +1,1 @@
+ALTER TABLE `arena_game_detail` ADD COLUMN `personal_rating` INT(11) UNSIGNED NOT NULL AFTER `change_type`, ADD COLUMN `matchmaking_rating` INT(11) UNSIGNED NOT NULL AFTER `personal_change`; 

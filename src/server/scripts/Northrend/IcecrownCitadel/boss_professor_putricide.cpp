@@ -1,0 +1,1967 @@
+/*
+ * Copyright (C) 2008-2015 TrinityCore <http://www.trinitycore.org/>
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the
+ * Free Software Foundation; either version 2 of the License, or (at your
+ * option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+ * FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+ * more details.
+ *
+ * You should have received a copy of the GNU General Public License along
+ * with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include "ScriptMgr.h"
+#include "Vehicle.h"
+#include "icecrown_citadel.h"
+
+enum Say
+{
+    // Festergut
+    SAY_FESTERGUT_GASEOUS_BLIGHT            = 0,
+    SAY_FESTERGUT_DEATH                     = 1,
+
+    // Rotface
+    SAY_ROTFACE_OOZE_FLOOD                  = 2,
+    SAY_ROTFACE_DEATH                       = 3,
+
+    // Professor Putricide
+    SAY_AGGRO                               = 4,
+    EMOTE_UNSTABLE_EXPERIMENT               = 5,
+    SAY_PHASE_TRANSITION_HEROIC             = 6,
+    SAY_TRANSFORM_1                         = 7,
+    SAY_TRANSFORM_2                         = 8,    // always used for phase2 change, DO NOT GROUP WITH SAY_TRANSFORM_1
+    EMOTE_MALLEABLE_GOO                     = 9,
+    EMOTE_CHOKING_GAS_BOMB                  = 10,
+    SAY_KILL                                = 11,
+    SAY_BERSERK                             = 12,
+    SAY_DEATH                               = 13
+};
+
+enum Spells
+{
+    // Festergut
+    SPELL_RELEASE_GAS_VISUAL                = 69125,
+    SPELL_GASEOUS_BLIGHT_LARGE              = 69157,
+    SPELL_GASEOUS_BLIGHT_MEDIUM             = 69162,
+    SPELL_GASEOUS_BLIGHT_SMALL              = 69164,
+    SPELL_MALLEABLE_GOO_H                   = 72296,
+    SPELL_MALLEABLE_GOO_SUMMON              = 72299,
+
+    // Professor Putricide
+    SPELL_SLIME_PUDDLE_TRIGGER              = 70341,
+    SPELL_MALLEABLE_GOO                     = 70852,
+    SPELL_UNSTABLE_EXPERIMENT               = 70351,
+    SPELL_TEAR_GAS                          = 71617,    // phase transition
+    SPELL_TEAR_GAS_CREATURE                 = 71618,
+    SPELL_TEAR_GAS_CANCEL                   = 71620,
+    SPELL_TEAR_GAS_PERIODIC_TRIGGER         = 73170,
+    SPELL_CREATE_CONCOCTION                 = 71621,
+    SPELL_GUZZLE_POTIONS                    = 71893,
+    SPELL_OOZE_TANK_PROTECTION              = 71770,    // protects the tank
+    SPELL_CHOKING_GAS_BOMB                  = 71255,
+    SPELL_OOZE_VARIABLE                     = 74118,
+    SPELL_GAS_VARIABLE                      = 74119,
+    SPELL_UNBOUND_PLAGUE                    = 70911,
+    SPELL_UNBOUND_PLAGUE_SEARCHER           = 70917,
+    SPELL_PLAGUE_SICKNESS                   = 70953,
+    SPELL_UNBOUND_PLAGUE_PROTECTION         = 70955,
+    SPELL_MUTATED_PLAGUE                    = 72451,
+    SPELL_MUTATED_PLAGUE_CLEAR              = 72618,
+
+    // Slime Puddle
+    SPELL_GROW_STACKER                      = 70345,
+    SPELL_GROW                              = 70347,
+    SPELL_SLIME_PUDDLE_AURA                 = 70343,
+
+    // Gas Cloud
+    SPELL_GASEOUS_BLOAT_PROC                = 70215,
+    SPELL_GASEOUS_BLOAT                     = 70672,
+    SPELL_GASEOUS_BLOAT_PROTECTION          = 70812,
+    SPELL_EXPUNGED_GAS                      = 70701,
+
+    // Volatile Ooze
+    SPELL_OOZE_ERUPTION                     = 70492,
+    SPELL_VOLATILE_OOZE_ADHESIVE            = 70447,
+    SPELL_OOZE_ERUPTION_SEARCH_PERIODIC     = 70457,
+    SPELL_VOLATILE_OOZE_PROTECTION          = 70530,
+
+    // Choking Gas Bomb
+    SPELL_CHOKING_GAS_BOMB_PERIODIC         = 71259,
+    SPELL_CHOKING_GAS_EXPLOSION_TRIGGER     = 71280,
+
+    // Mutated Abomination vehicle
+    SPELL_ABOMINATION_VEHICLE_POWER_DRAIN   = 70385,
+    SPELL_MUTATED_TRANSFORMATION            = 70311,
+    SPELL_MUTATED_TRANSFORMATION_DAMAGE     = 70405,
+    SPELL_MUTATED_TRANSFORMATION_NAME       = 72401,
+
+    // Unholy Infusion
+    SPELL_UNHOLY_INFUSION_CREDIT            = 71518
+};
+
+enum Events
+{
+    // Professor Putricide
+    EVENT_BERSERK                           = 6,    // all phases
+    EVENT_SLIME_PUDDLE                      = 7,    // all phases
+    EVENT_UNSTABLE_EXPERIMENT               = 8,    // P1 && P2
+    EVENT_TEAR_GAS                          = 9,    // phase transition not heroic
+    EVENT_RESUME_ATTACK                     = 10,
+    EVENT_MALLEABLE_GOO                     = 11,
+    EVENT_CHOKING_GAS_BOMB                  = 12,
+    EVENT_UNBOUND_PLAGUE                    = 13,
+    EVENT_MUTATED_PLAGUE                    = 14,
+    EVENT_PHASE_TRANSITION                  = 15,
+};
+
+enum Phases
+{
+    PHASE_NONE                              = 0,
+    PHASE_COMBAT_1                          = 4,
+    PHASE_COMBAT_2                          = 5,
+    PHASE_COMBAT_3                          = 6,
+};
+
+enum Actions
+{
+    // Festergut
+    ACTION_FESTERGUT_DIES                   = -1,
+    ACTION_FESTERGUT_GOO                    = -2,
+
+    // Rotface
+    ACTION_ROTFACE_DIES                     = -3,
+    ACTION_ROTFACE_OOZE_FLOOD               = -4,
+
+    ACTION_AT_POINT_FESTERGUT               = -5,
+    ACTION_AT_POINT_ROTFACE                 = -6,
+    ACTION_AT_POINT_TABLE                   = -7,
+};
+
+enum PutricideData
+{
+    DATA_EXPERIMENT_STAGE                   = 1,
+    DATA_PHASE                              = 2,
+    DATA_ABOMINATION                        = 3,
+
+    TYPE_PUTRICIDE_STALKER                  = 100,
+
+    DATA_SCIENTIST_STALKER_OOZE             = 0,
+    DATA_SCIENTIST_STALKER_GAS              = 1,
+    DATA_PUDDLE_STALKER_GAS                 = 2,
+    DATA_PUDDLE_STALKER_OOZE                = 3,
+    DATA_PUDDLE_STALKER_OOZE_PIPE           = 4,
+    DATA_PUDDLE_STALKER_OOZE_TRIGGER        = 5,
+};
+
+#define EXPERIMENT_STATE_OOZE   false
+
+#define EXPERIMENT_STATE_GAS    true
+
+const Position festergutWatchPos = { 4324.820f, 3166.03f, 389.3831f, 3.316126f }; //emote 432 (release gas)
+
+const Position rotfaceWatchPos = { 4390.371f, 3164.50f, 389.3890f, 5.497787f }; //emote 432 (release ooze)
+
+const Position tablePos = { 4356.190f, 3262.90f, 389.4820f, 1.483530f };
+
+// used in Rotface encounter
+uint32 const oozeFloodSpells[4] = { 69782, 69796, 69798, 69801 };
+
+const Position PuddleStalkerGasSP[8] =
+{
+    { 4291.180176f, 3092.919922f, 372.970001f, 2.338740f },
+    { 4312.140137f, 3112.979980f, 372.970001f, 2.513270f },
+    { 4312.359863f, 3160.840088f, 372.970001f, 3.804820f },
+    { 4291.450195f, 3181.250000f, 372.970001f, 4.101520f },
+    { 4243.890137f, 3181.739990f, 372.970001f, 5.445430f },
+    { 4222.439941f, 3161.689941f, 372.970001f, 5.532690f },
+    { 4223.470215f, 3113.580078f, 372.970001f, 0.767945f },
+    { 4244.040039f, 3092.659912f, 372.970001f, 0.977384f },
+};
+
+const Position PuddleStalkerOozePipeSP[8] =
+{
+    { 4469.680176f, 3092.909912f, 372.325012f, 2.356190f },
+    { 4490.330078f, 3113.290039f, 372.411011f, 2.530730f },
+    { 4490.129883f, 3160.969971f, 372.312012f, 3.822270f },
+    { 4469.669922f, 3181.770020f, 372.311005f, 4.118980f },
+    { 4421.790039f, 3181.760010f, 372.290009f, 5.462880f },
+    { 4401.319824f, 3160.830078f, 372.316010f, 5.550150f },
+    { 4401.279785f, 3112.959961f, 372.431000f, 0.785398f },
+    { 4421.899902f, 3092.419922f, 372.455994f, 0.994838f },
+};
+
+const Position PuddleStalkerOozeSP[8] =
+{
+    { 4463.859863f, 3101.570068f, 360.468994f, 2.042040f },
+    { 4480.850098f, 3118.979980f, 360.468994f, 2.670350f },
+    { 4481.930176f, 3153.870117f, 360.468994f, 3.577920f },
+    { 4463.879883f, 3172.659912f, 360.468994f, 4.241150f },
+    { 4428.959961f, 3173.659912f, 360.468994f, 5.131270f },
+    { 4411.069824f, 3154.750000f, 360.468994f, 5.811950f },
+    { 4409.689941f, 3119.340088f, 360.468994f, 0.471239f },
+    { 4428.149902f, 3101.169922f, 360.468994f, 1.117010f },
+};
+
+const Position PuddleStalkerOozeTriggerSP[4] =
+{
+    { 4472.549805f, 3110.780029f, 360.468994f, 2.356190f },
+    { 4471.930176f, 3163.899902f, 360.468994f, 3.926990f },
+    { 4419.419922f, 3164.149902f, 360.468994f, 5.462880f },
+    { 4419.029785f, 3109.899902f, 360.468994f, 0.767945f },
+};
+
+const Position MadScientistStalkerSP[2] =
+{
+    { 4388.100098f, 3213.290039f, 408.73999f, 3.83972f },
+    { 4324.279785f, 3215.040039f, 408.70498f, 5.58505f },
+};
+
+class boss_professor_putricide : public CreatureScript
+{
+    public:
+        boss_professor_putricide() : CreatureScript("boss_professor_putricide") { }
+
+    private:
+        struct creature_script_impl : public BossAI
+        {
+            creature_script_impl(Creature* creature)
+                : BossAI(creature, DATA_PROFESSOR_PUTRICIDE)
+                , experimentState(EXPERIMENT_STATE_OOZE)
+            {
+                phase = PHASE_NONE;
+                oozeFloodStage = 0;
+            }
+
+            ObjectGuid oozeFloodDummyGUIDs[4];
+            uint8 phase;
+            uint8 oozeFloodStage;
+            bool experimentState;
+
+            void InitializeAI() override
+            {
+                Reset();
+                me->ApplySpellImmune(0, IMMUNITY_STATE, SPELL_AURA_MOD_DECREASE_SPEED, true);
+
+                for (uint8 i = 0; i < 8; ++i)
+                {
+                    if (Creature* stalker = me->SummonCreature(NPC_PUDDLE_STALKER, PuddleStalkerGasSP[i]))
+                        if (stalker->IsAIEnabled())
+                            stalker->GetAI()->SetData(TYPE_PUTRICIDE_STALKER, DATA_PUDDLE_STALKER_GAS);
+
+                    if (Creature* stalker = me->SummonCreature(NPC_PUDDLE_STALKER, PuddleStalkerOozeSP[i]))
+                        if (stalker->IsAIEnabled())
+                            stalker->GetAI()->SetData(TYPE_PUTRICIDE_STALKER, DATA_PUDDLE_STALKER_OOZE);
+
+                    if (Creature* stalker = me->SummonCreature(NPC_PUDDLE_STALKER, PuddleStalkerOozePipeSP[i]))
+                        if (stalker->IsAIEnabled())
+                            stalker->GetAI()->SetData(TYPE_PUTRICIDE_STALKER, DATA_PUDDLE_STALKER_OOZE_PIPE);
+                }
+
+                if (Creature* stalker = me->SummonCreature(NPC_ABOMINATION_WING_MAD_SCIENTIST_STALKER, MadScientistStalkerSP[0]))
+                    if (stalker->IsAIEnabled())
+                        stalker->GetAI()->SetData(TYPE_PUTRICIDE_STALKER, DATA_SCIENTIST_STALKER_OOZE);
+
+                if (Creature* stalker = me->SummonCreature(NPC_ABOMINATION_WING_MAD_SCIENTIST_STALKER, MadScientistStalkerSP[1]))
+                    if (stalker->IsAIEnabled())
+                        stalker->GetAI()->SetData(TYPE_PUTRICIDE_STALKER, DATA_SCIENTIST_STALKER_GAS);
+
+                for (uint8 i = 0; i < 4; ++i)
+                {
+                    if (Creature* stalker = me->SummonCreature(NPC_PUDDLE_STALKER, PuddleStalkerOozeTriggerSP[i]))
+                    {
+                        if (stalker->IsAIEnabled())
+                            stalker->GetAI()->SetData(TYPE_PUTRICIDE_STALKER, DATA_PUDDLE_STALKER_OOZE_TRIGGER);
+
+                        oozeFloodDummyGUIDs[i] = stalker->GetGUID();
+                    }
+                }
+            }
+
+            void Reset() override
+            {
+                _Reset();
+                SetPhase(PHASE_COMBAT_1);
+                experimentState = EXPERIMENT_STATE_OOZE;
+                me->m_Events.DeleteEventId(DEFAULT_BASIC_EVENT_ID);
+                instance->SetData(DATA_NAUSEA_ACHIEVEMENT, uint32(true));
+                instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_GAS_VARIABLE);
+                instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_OOZE_VARIABLE);
+
+                if (instance->GetBossState(DATA_ROTFACE) == DONE && instance->GetBossState(DATA_FESTERGUT) == DONE)
+                {
+                    me->SetReactState(REACT_DEFENSIVE);
+                    me->RemoveFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+
+                    std::list<Creature*> stalkers;
+                    GetCreatureListWithEntryInGrid(stalkers, me, NPC_ABOMINATION_WING_MAD_SCIENTIST_STALKER, 200.0f);
+
+                    for (auto stalker : stalkers)
+                        stalker->RemoveAllAuras();
+                }
+                else
+                {
+                    me->SetReactState(REACT_PASSIVE);
+                    me->SetFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+                }
+            }
+
+            void EnterEvadeMode() override
+            {
+                if (instance->GetBossState(DATA_PROFESSOR_PUTRICIDE) == IN_PROGRESS)
+                    instance->SetBossState(DATA_PROFESSOR_PUTRICIDE, FAIL);
+
+                BossAI::EnterEvadeMode();
+            }
+
+            void SetPhase(uint8 newPhase)
+            {
+                phase = newPhase;
+                events.SetPhase(newPhase);
+            }
+
+            void JustSummoned(Creature* summoned) override
+            {
+                switch (summoned->GetEntry())
+                {
+                    case NPC_MALLEABLE_OOZE_STALKER:
+                        DoCast(summoned, SPELL_MALLEABLE_GOO_H);
+                        return;
+                    case NPC_GROWING_OOZE_PUDDLE:
+                        {
+                            summoned->CastSpell(summoned, SPELL_GROW_STACKER, true);
+                            summoned->CastSpell(summoned, SPELL_SLIME_PUDDLE_AURA, true);
+
+                            // blizzard casts this spell 7 times initially (confirmed in sniff)
+                            for (uint8 i = 0; i < 7; ++i)
+                                summoned->CastSpell(summoned, SPELL_GROW, true);
+                        }
+                        break;
+                    case NPC_CHOKING_GAS_BOMB:
+                        summoned->CastSpell(summoned, SPELL_CHOKING_GAS_BOMB_PERIODIC, true);
+                        summoned->CastSpell(summoned, SPELL_CHOKING_GAS_EXPLOSION_TRIGGER, true);
+                        summons.Summon(summoned);
+                        return;
+                    case NPC_MUTATED_ABOMINATION_10:
+                    case NPC_MUTATED_ABOMINATION_25:
+                        summons.Summon(summoned);
+                        return;
+                    case NPC_PUDDLE_STALKER:
+                    case NPC_ABOMINATION_WING_MAD_SCIENTIST_STALKER:
+                        return;
+                }
+
+                summons.Summon(summoned);
+
+                if (me->IsInCombat())
+                    summoned->SetInCombatWithZone();
+            }
+
+            void DoAction(int32 action) override
+            {
+                switch (action)
+                {
+                    case ACTION_FESTERGUT_COMBAT:
+                        {
+                            me->SetInCombatWithZone();
+                            me->GetMotionMaster()->MoveSplinePoint(festergutWatchPos, 12.f, false);
+                            me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_AT_POINT_FESTERGUT), me->m_Events.CalculateTime(me->GetSplineDuration() + 250), true, DEFAULT_BASIC_EVENT_ID);
+
+                            if (IsHeroic())
+                                me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_FESTERGUT_GOO), me->m_Events.CalculateTime(urand(13000, 18000)), true, DEFAULT_BASIC_EVENT_ID);
+                        }
+                        break;
+                    case ACTION_AT_POINT_FESTERGUT:
+                        {
+                            DoAction(ACTION_FESTERGUT_GAS);
+
+                            if (Creature* festergut = ObjectAccessor::GetCreature(*me, instance->GetGuidData(DATA_FESTERGUT)))
+                                festergut->CastSpell(festergut, SPELL_GASEOUS_BLIGHT_LARGE, false, NULL, NULL, festergut->GetGUID());
+                        }
+                        break;
+                    case ACTION_FESTERGUT_GAS:
+                        Talk(SAY_FESTERGUT_GASEOUS_BLIGHT);
+                        DoCast(me, SPELL_RELEASE_GAS_VISUAL, true);
+                        break;
+                    case ACTION_FESTERGUT_DEATH:
+                        me->m_Events.DeleteEventId(DEFAULT_BASIC_EVENT_ID);
+                        me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_FESTERGUT_DIES), me->m_Events.CalculateTime(4000), true, DEFAULT_BASIC_EVENT_ID);
+                        break;
+                    case ACTION_ROTFACE_COMBAT:
+                        {
+                            oozeFloodStage = 0;
+                            me->SetInCombatWithZone();
+                            me->GetMotionMaster()->MoveSplinePoint(rotfaceWatchPos, 12.f, false);
+                            me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_AT_POINT_ROTFACE), me->m_Events.CalculateTime(me->GetSplineDuration() + 250), true, DEFAULT_BASIC_EVENT_ID);
+                        }
+                        break;
+                    case ACTION_ROTFACE_OOZE:
+                        {
+                            Talk(SAY_ROTFACE_OOZE_FLOOD);
+
+                            if (Creature* dummy = ObjectAccessor::GetCreature(*me, oozeFloodDummyGUIDs[oozeFloodStage]))
+                                dummy->CastSpell(dummy, oozeFloodSpells[oozeFloodStage], true, NULL, NULL, me->GetGUID()); // cast from self for LoS (with prof's GUID for logs)
+
+                            if (++oozeFloodStage == 4)
+                                oozeFloodStage = 0;
+                        }
+                        break;
+                    case ACTION_ROTFACE_DEATH:
+                        me->m_Events.DeleteEventId(DEFAULT_BASIC_EVENT_ID);
+                        me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_ROTFACE_DIES), me->m_Events.CalculateTime(4500), true, DEFAULT_BASIC_EVENT_ID);
+                        break;
+                    case ACTION_AT_POINT_ROTFACE:
+                        instance->SetBossState(DATA_ROTFACE, IN_PROGRESS);   // needed here for delayed gate close
+                        DoAction(ACTION_ROTFACE_OOZE);
+                        me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_ROTFACE_OOZE_FLOOD), me->m_Events.CalculateTime(25000), true, DEFAULT_BASIC_EVENT_ID);
+                        break;
+                    case ACTION_FESTERGUT_DIES:
+                        {
+                            Talk(SAY_FESTERGUT_DEATH);
+                            me->CombatStop(true);
+                            me->DeleteThreatList();
+                            me->GetMotionMaster()->MoveTargetedHome();
+
+                            if (instance->GetBossState(DATA_ROTFACE) == DONE)
+                            {
+                                me->SetReactState(REACT_DEFENSIVE);
+                                me->RemoveFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+                            }
+                        }
+                        break;
+                    case ACTION_FESTERGUT_GOO:
+                        me->CastCustomSpell(SPELL_MALLEABLE_GOO_SUMMON, SPELLVALUE_MAX_TARGETS, 1, NULL, true);
+                        me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_FESTERGUT_GOO), me->m_Events.CalculateTime((Is25ManRaid() ? 10000 : 30000) + urand(0, 5000)), true, DEFAULT_BASIC_EVENT_ID);
+                        break;
+                    case ACTION_ROTFACE_DIES:
+                        {
+                            Talk(SAY_ROTFACE_DEATH);
+                            me->CombatStop(true);
+                            me->DeleteThreatList();
+                            me->GetMotionMaster()->MoveTargetedHome();
+
+                            if (instance->GetBossState(DATA_FESTERGUT) == DONE)
+                            {
+                                me->SetReactState(REACT_DEFENSIVE);
+                                me->RemoveFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE);
+                            }
+                        }
+                        break;
+                    case ACTION_ROTFACE_OOZE_FLOOD:
+                        DoAction(ACTION_ROTFACE_OOZE);
+                        me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_ROTFACE_OOZE_FLOOD), me->m_Events.CalculateTime(25000), true, DEFAULT_BASIC_EVENT_ID);
+                        break;
+                    case ACTION_CHANGE_PHASE:
+                        {
+                            events.DelayEvents(30000);
+                            me->SetReactState(REACT_PASSIVE);
+                            me->AttackStop();
+
+                            if (!IsHeroic())
+                            {
+                                if (Creature* face = me->FindNearestCreature(NPC_TEAR_GAS_TARGET_STALKER, 50.0f))
+                                {
+                                    me->SetFacingToObject(face);
+                                    DoCast(face, SPELL_TEAR_GAS);
+                                }
+
+                                events.ScheduleEvent(EVENT_TEAR_GAS, 3000);
+                            }
+                            else
+                            {
+                                Talk(SAY_PHASE_TRANSITION_HEROIC);
+                                DoCast(me, SPELL_UNSTABLE_EXPERIMENT, true);
+                                DoCast(me, SPELL_UNSTABLE_EXPERIMENT, true);
+
+                                // cast variables
+                                if (Is25ManRaid())
+                                {
+                                    std::vector<Unit*> targets;
+
+                                    auto const& threatlist = me->getThreatManager().getThreatList();
+
+                                    for (auto itr = threatlist.begin(); itr != threatlist.end(); ++itr)
+                                        if ((*itr)->getTarget()->GetTypeId() == TYPEID_PLAYER)
+                                            targets.push_back((*itr)->getTarget());
+
+                                    std::random_shuffle(targets.begin(), targets.end());
+
+                                    auto middle = std::next(targets.begin(), targets.size() / 2);
+
+                                    std::vector<Unit*> gasTargets(targets.begin(), middle);
+                                    std::vector<Unit*> oozeTargets(middle, targets.end());
+
+                                    for (auto target : gasTargets)
+                                        target->CastSpell(target, SPELL_GAS_VARIABLE, true);
+
+                                    for (auto target : oozeTargets)
+                                        target->CastSpell(target, SPELL_OOZE_VARIABLE, true);
+                                }
+
+                                me->GetMotionMaster()->MoveSplinePoint(tablePos, 12.f, false);
+                                me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_AT_POINT_TABLE), me->m_Events.CalculateTime(me->GetSplineDuration() + 250), true, DEFAULT_BASIC_EVENT_ID);
+                            }
+
+                            switch (phase)
+                            {
+                                case PHASE_COMBAT_1:
+                                    SetPhase(PHASE_COMBAT_2);
+                                    events.ScheduleEvent(EVENT_MALLEABLE_GOO, urand(21000, 26000));
+                                    events.ScheduleEvent(EVENT_CHOKING_GAS_BOMB, urand(35000, 40000));
+                                    break;
+                                case PHASE_COMBAT_2:
+                                    SetPhase(PHASE_COMBAT_3);
+                                    events.CancelEvent(EVENT_UNSTABLE_EXPERIMENT);
+                                    events.ScheduleEvent(EVENT_MUTATED_PLAGUE, 25000);
+                                    break;
+                            }
+                        }
+                        break;
+                    case ACTION_AT_POINT_TABLE:
+                        {
+                            if (GameObject* table = ObjectAccessor::GetGameObject(*me, instance->GetGuidData(DATA_PUTRICIDE_TABLE)))
+                                me->SetFacingToObject(table);
+
+                            // operating on new phase already
+                            switch (phase)
+                            {
+                                case PHASE_COMBAT_2:
+                                    {
+                                        DoCast(me, SPELL_CREATE_CONCOCTION);
+                                        SpellInfo const* spell = sSpellMgr->GetSpellInfo(SPELL_CREATE_CONCOCTION);
+                                        events.ScheduleEvent(EVENT_PHASE_TRANSITION, sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 100);
+                                    }
+                                    break;
+                                case PHASE_COMBAT_3:
+                                    {
+                                        DoCast(me, SPELL_GUZZLE_POTIONS);
+                                        SpellInfo const* spell = sSpellMgr->GetSpellInfo(SPELL_GUZZLE_POTIONS);
+                                        events.ScheduleEvent(EVENT_PHASE_TRANSITION, sSpellMgr->GetSpellForDifficultyFromSpell(spell, me)->CalcCastTime() + 100);
+                                    }
+                                    break;
+                            }
+                        }
+                        break;
+                }
+            }
+
+            uint32 GetData(uint32 type) const override
+            {
+                switch (type)
+                {
+                    case DATA_EXPERIMENT_STAGE:
+                        return experimentState;
+                    case DATA_PHASE:
+                        return phase;
+                    case DATA_ABOMINATION:
+                        return uint32(summons.HasEntry(NPC_MUTATED_ABOMINATION_10) || summons.HasEntry(NPC_MUTATED_ABOMINATION_25));
+                }
+
+                return 0;
+            }
+
+            void SetData(uint32 id, uint32 data) override
+            {
+                if (id == DATA_EXPERIMENT_STAGE)
+                    experimentState = data != 0;
+            }
+
+            void EnterCombat(Unit* who) override
+            {
+                if (instance->GetBossState(DATA_ROTFACE) != DONE || instance->GetBossState(DATA_FESTERGUT) != DONE)
+                    return;
+
+                _EnterCombat();
+
+                Talk(SAY_AGGRO);
+                DoCast(me, SPELL_OOZE_TANK_PROTECTION, true);
+
+                events.Reset();
+                SetPhase(PHASE_COMBAT_1);
+                events.ScheduleEvent(EVENT_BERSERK, 600000);
+                events.ScheduleEvent(EVENT_SLIME_PUDDLE, 10000);
+                events.ScheduleEvent(EVENT_UNSTABLE_EXPERIMENT, urand(30000, 35000));
+
+                if (IsHeroic())
+                    events.ScheduleEvent(EVENT_UNBOUND_PLAGUE, 20000);
+            }
+
+            void DamageTaken(Unit* /*attacker*/, uint32& damage, DamageEffectType /*damageType*/, SpellInfo const* /*proto = NULL*/, uint32* /*logDamage = nullptr*/) override
+            {
+                if ((phase == PHASE_COMBAT_1 && me->HealthBelowPctDamaged(80, damage)) || (phase == PHASE_COMBAT_2 && me->HealthBelowPctDamaged(35, damage)))
+                    DoAction(ACTION_CHANGE_PHASE);
+            }
+
+            void KilledUnit(Unit* victim) override
+            {
+                if (victim->GetTypeId() == TYPEID_PLAYER)
+                    Talk(SAY_KILL);
+            }
+
+            void JustDied(Unit* /*killer*/) override
+            {
+                _JustDied();
+                Talk(SAY_DEATH);
+                DoCast(SPELL_MUTATED_PLAGUE_CLEAR);
+                me->m_Events.DeleteEventId(DEFAULT_BASIC_EVENT_ID);
+                instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_GAS_VARIABLE);
+                instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_OOZE_VARIABLE);
+
+                std::list<Creature*> stalkers;
+                GetCreatureListWithEntryInGrid(stalkers, me, NPC_ABOMINATION_WING_MAD_SCIENTIST_STALKER, 200.0f);
+
+                for (auto stalker : stalkers)
+                    stalker->RemoveAllAuras();
+
+                if (Is25ManRaid() && me->HasAura(SPELL_SHADOWS_FATE))
+                    DoCastAOE(SPELL_UNHOLY_INFUSION_CREDIT, true);
+            }
+
+            bool CheckInRoom() override
+            {
+                if (me->GetPositionY() < 3157.0f)
+                {
+                    EnterEvadeMode();
+                    return false;
+                }
+
+                return true;
+            }
+
+            void UpdateAI(uint32 diff) override
+            {
+                if (!UpdateVictim() || !CheckInRoom())
+                    return;
+
+                events.Update(diff);
+
+                if (me->HasUnitState(UNIT_STATE_CASTING))
+                    return;
+
+                if (uint32 eventId = events.ExecuteEvent())
+                {
+                    switch (eventId)
+                    {
+                        case EVENT_BERSERK:
+                            Talk(SAY_BERSERK);
+                            DoCast(me, SPELL_BERSERK2);
+                            break;
+                        case EVENT_SLIME_PUDDLE:
+                            {
+                                std::list<Unit*> targets;
+                                SelectTargetList(targets, 2, SELECT_TARGET_RANDOM, 0.0f, true);
+
+                                for (auto target : targets)
+                                {
+                                    float x, y, z;
+                                    target->GetPosition(x, y, z);
+                                    z = target->GetMap()->GetHeight(x, y, z);
+                                    me->CastSpell(x, y, z, SPELL_SLIME_PUDDLE_TRIGGER, false);
+                                }
+
+                                events.ScheduleEvent(EVENT_SLIME_PUDDLE, 35000);
+                            }
+                            break;
+                        case EVENT_UNSTABLE_EXPERIMENT:
+                            Talk(EMOTE_UNSTABLE_EXPERIMENT);
+                            DoCast(me, SPELL_UNSTABLE_EXPERIMENT);
+                            events.ScheduleEvent(EVENT_UNSTABLE_EXPERIMENT, urand(35000, 40000));
+                            break;
+                        case EVENT_TEAR_GAS:
+                            DoCast(me, SPELL_TEAR_GAS_PERIODIC_TRIGGER, true);
+                            me->GetMotionMaster()->MoveSplinePoint(tablePos, 12.f, false);
+                            me->m_Events.AddEvent(new DelayEventDoAction(me, ACTION_AT_POINT_TABLE), me->m_Events.CalculateTime(me->GetSplineDuration() + 250), true, DEFAULT_BASIC_EVENT_ID);
+                            break;
+                        case EVENT_RESUME_ATTACK:
+                            me->SetReactState(REACT_DEFENSIVE);
+                            AttackStart(me->GetVictim());
+                            // remove Tear Gas
+                            me->RemoveAurasDueToSpell(SPELL_TEAR_GAS_PERIODIC_TRIGGER);
+                            instance->DoRemoveAurasDueToSpellOnPlayers(71615);
+                            DoCastAOE(SPELL_TEAR_GAS_CANCEL);
+                            instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_GAS_VARIABLE);
+                            instance->DoRemoveAurasDueToSpellOnPlayers(SPELL_OOZE_VARIABLE);
+                            break;
+                        case EVENT_MALLEABLE_GOO:
+                            {
+                                if (Is25ManRaid())
+                                {
+                                    std::list<Unit*> targets;
+                                    SelectTargetList(targets, 2, SELECT_TARGET_RANDOM, -7.0f, true);
+
+                                    if (!targets.empty())
+                                    {
+                                        Talk(EMOTE_MALLEABLE_GOO);
+
+                                        for (auto target : targets)
+                                            DoCast(target, SPELL_MALLEABLE_GOO);
+                                    }
+                                }
+                                else
+                                {
+                                    if (Unit* target = SelectTarget(SELECT_TARGET_RANDOM, 1, -7.0f, true))
+                                    {
+                                        Talk(EMOTE_MALLEABLE_GOO);
+                                        DoCast(target, SPELL_MALLEABLE_GOO);
+                                    }
+                                }
+
+                                events.ScheduleEvent(EVENT_MALLEABLE_GOO, urand(25000, 30000));
+                            }
+                            break;
+                        case EVENT_CHOKING_GAS_BOMB:
+                            Talk(EMOTE_CHOKING_GAS_BOMB);
+                            DoCast(me, SPELL_CHOKING_GAS_BOMB);
+                            events.ScheduleEvent(EVENT_CHOKING_GAS_BOMB, urand(35000, 40000));
+                            break;
+                        case EVENT_UNBOUND_PLAGUE:
+                            {
+                                if (Unit* target = SelectTarget(SELECT_TARGET_RANDOM, 0, NonTankTargetSelector(me)))
+                                {
+                                    DoCast(target, SPELL_UNBOUND_PLAGUE);
+                                    DoCast(target, SPELL_UNBOUND_PLAGUE_SEARCHER);
+                                }
+
+                                events.ScheduleEvent(EVENT_UNBOUND_PLAGUE, 90000);
+                            }
+                            break;
+                        case EVENT_MUTATED_PLAGUE:
+                            DoCastVictim(SPELL_MUTATED_PLAGUE);
+                            events.ScheduleEvent(EVENT_MUTATED_PLAGUE, 10000);
+                            break;
+                        case EVENT_PHASE_TRANSITION:
+                            {
+                                switch (phase)
+                                {
+                                    case PHASE_COMBAT_2:
+                                        {
+                                            if (Creature* face = me->FindNearestCreature(NPC_TEAR_GAS_TARGET_STALKER, 50.0f))
+                                                me->SetFacingToObject(face);
+
+                                            Talk(SAY_TRANSFORM_1);
+                                            me->HandleEmoteCommand(EMOTE_ONESHOT_KNEEL);
+                                            events.ScheduleEvent(EVENT_RESUME_ATTACK, 5500, 0, PHASE_COMBAT_2);
+                                        }
+                                        break;
+                                    case PHASE_COMBAT_3:
+                                        {
+                                            if (Creature* face = me->FindNearestCreature(NPC_TEAR_GAS_TARGET_STALKER, 50.0f))
+                                                me->SetFacingToObject(face);
+
+                                            Talk(SAY_TRANSFORM_2);
+                                            me->HandleEmoteCommand(EMOTE_ONESHOT_KNEEL);
+                                            summons.DespawnEntry(Is25ManRaid() ? NPC_MUTATED_ABOMINATION_25 : NPC_MUTATED_ABOMINATION_10);
+                                            events.ScheduleEvent(EVENT_RESUME_ATTACK, 8500, 0, PHASE_COMBAT_3);
+                                        }
+                                        break;
+                                }
+                            }
+                            break;
+                    }
+                }
+
+                DoMeleeAttackIfReady();
+            }
+        };
+
+        CreatureAI* GetAI(Creature* creature) const override
+        {
+            return GetIcecrownCitadelAI<creature_script_impl>(creature);
+        }
+};
+
+class npc_putricide_gas_cloud : public CreatureScript
+{
+    public:
+        npc_putricide_gas_cloud() : CreatureScript("npc_putricide_gas_cloud") { }
+
+    private:
+        struct creature_script_impl : public ScriptedAI
+        {
+            creature_script_impl(Creature* creature) : ScriptedAI(creature) { }
+
+            enum
+            {
+                EVENT_CHECK_TARGET  = 1,
+            };
+
+            EventMap events;
+            ObjectGuid targetGUID;
+
+            void InitializeAI() override
+            {
+                me->SetReactState(REACT_PASSIVE);
+                me->ModifyAuraState(AURA_STATE_UNKNOWN22, true);
+                me->CastSpell(me, SPELL_GASEOUS_BLOAT_PROC, true);
+                me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_KNOCK_BACK, true);
+            }
+
+            void DoAction(int32 action)
+            {
+                if (action == ACTION_ENCOUNTER_SPECIAL)
+                {
+                    targetGUID.Clear();
+                    me->SetReactState(REACT_PASSIVE);
+                    AttackStop();
+                    events.Reset();
+                    me->DespawnOrUnsummon(500);
+                    me->SetFlag(UNIT_FIELD_FLAGS, UNIT_FLAG_NOT_SELECTABLE | UNIT_FLAG_NON_ATTACKABLE | UNIT_FLAG_DISABLE_MOVE);
+                }
+            }
+
+            void SpellHitTarget(Unit* target, SpellInfo const* spell) override
+            {
+                if (spell->Id == sSpellMgr->GetSpellIdForDifficulty(SPELL_GASEOUS_BLOAT, me))
+                {
+                    targetGUID = target->GetGUID();
+                    me->SetReactState(REACT_AGGRESSIVE);
+                    me->AddThreat(target, std::numeric_limits<float>::max());
+                    me->ClearUnitState(UNIT_STATE_CASTING);
+                    AttackStart(target);
+                }
+            }
+
+            bool CanAIAttack(Unit const* target) const override
+            {
+                if (!targetGUID.IsEmpty())
+                    return target->GetGUID() = targetGUID;
+
+                return true;
+            }
+
+            void EnterCombat(Unit* /*who*/) override
+            {
+                events.ScheduleEvent(EVENT_CHECK_TARGET, 0);
+            }
+
+            void UpdateAI(uint32 diff) override
+            {
+                if (!UpdateVictim())
+                    return;
+
+                events.Update(diff);
+
+                if (me->HasUnitState(UNIT_STATE_CASTING | UNIT_STATE_STUNNED))
+                    return;
+
+                if (events.ExecuteEvent() == EVENT_CHECK_TARGET)
+                {
+                    Unit* target = ObjectAccessor::GetUnit(*me, targetGUID);
+
+                    if (target && !target->HasAura(sSpellMgr->GetSpellIdForDifficulty(SPELL_GASEOUS_BLOAT, me)))
+                    {
+                        DoAction(ACTION_ENCOUNTER_SPECIAL);
+                        return;
+                    }
+                    else if (targetGUID.IsEmpty())
+                    {
+                        if (me->GetReactState() == REACT_AGGRESSIVE)
+                        {
+                            me->SetReactState(REACT_PASSIVE);
+                            AttackStop();
+                        }
+
+                        me->CastCustomSpell(SPELL_GASEOUS_BLOAT, SPELLVALUE_AURA_STACK, 10, (Unit*)NULL, false);
+                    }
+
+                    events.ScheduleEvent(EVENT_CHECK_TARGET, 500);
+                }
+
+                DoMeleeAttackIfReady();
+            }
+        };
+
+        CreatureAI* GetAI(Creature* creature) const override
+        {
+            return GetIcecrownCitadelAI<creature_script_impl>(creature);
+        }
+};
+
+class npc_putricide_volatile_ooze : public CreatureScript
+{
+    public:
+        npc_putricide_volatile_ooze() : CreatureScript("npc_putricide_volatile_ooze") { }
+
+    private:
+        struct creature_script_impl : public ScriptedAI
+        {
+            creature_script_impl(Creature* creature) : ScriptedAI(creature) { }
+
+            enum
+            {
+                EVENT_CHECK_TARGET  = 1,
+            };
+
+            EventMap events;
+            ObjectGuid targetGUID;
+
+            void InitializeAI() override
+            {
+                me->SetReactState(REACT_PASSIVE);
+                me->ModifyAuraState(AURA_STATE_UNKNOWN19, true);
+                me->CastSpell(me, SPELL_OOZE_ERUPTION_SEARCH_PERIODIC, true);
+                me->ApplySpellImmune(0, IMMUNITY_EFFECT, SPELL_EFFECT_KNOCK_BACK, true);
+            }
+
+            void AttackStart(Unit* who)
+            {
+                if (who->GetGUID() == targetGUID)
+                    ScriptedAI::AttackStart(who);
+            }
+
+            void DoAction(int32 action)
+            {
+                if (action == ACTION_ENCOUNTER_SPECIAL)
+                {
+                    targetGUID.Clear();
+                    AttackStop();
+                    me->SetReactState(REACT_AGGRESSIVE);
+                    DoZoneInCombat();
+                    InitializeAI();
+                }
+            }
+
+            void SpellHitTarget(Unit* target, SpellInfo const* spell) override
+            {
+                if (spell->Id == sSpellMgr->GetSpellIdForDifficulty(SPELL_VOLATILE_OOZE_ADHESIVE, me))
+                {
+                    targetGUID = target->GetGUID();
+                    me->SetReactState(REACT_AGGRESSIVE);
+                    me->AddThreat(target, std::numeric_limits<float>::max());
+                    me->ClearUnitState(UNIT_STATE_CASTING);
+                    AttackStart(target);
+                }
+            }
+
+            bool CanAIAttack(Unit const* target) const override
+            {
+                if (!targetGUID.IsEmpty())
+                    return target->GetGUID() = targetGUID;
+
+                return true;
+            }
+
+            void EnterCombat(Unit* /*who*/) override
+            {
+                events.ScheduleEvent(EVENT_CHECK_TARGET, 0);
+            }
+
+            void UpdateAI(uint32 diff) override
+            {
+                if (events.Empty())
+                    return;
+
+                events.Update(diff);
+
+                if (me->HasUnitState(UNIT_STATE_CASTING | UNIT_STATE_STUNNED))
+                    return;
+
+                if (events.ExecuteEvent() == EVENT_CHECK_TARGET)
+                {
+                    Unit* target = ObjectAccessor::GetUnit(*me, targetGUID);
+
+                    if (!target || !target->IsAlive() || !target->HasAura(sSpellMgr->GetSpellIdForDifficulty(SPELL_VOLATILE_OOZE_ADHESIVE, me)))
+                    {
+                        targetGUID.Clear();
+
+                        if (me->GetReactState() == REACT_AGGRESSIVE)
+                        {
+                            me->SetReactState(REACT_PASSIVE);
+                            AttackStop();
+                        }
+
+                        me->CastSpell((Unit*)NULL, SPELL_VOLATILE_OOZE_ADHESIVE, false);
+                    }
+
+                    events.ScheduleEvent(EVENT_CHECK_TARGET, 500);
+                }
+
+                DoMeleeAttackIfReady();
+            }
+        };
+
+        CreatureAI* GetAI(Creature* creature) const override
+        {
+            return GetIcecrownCitadelAI<creature_script_impl>(creature);
+        }
+};
+
+class npc_putricide_stalker : public CreatureScript
+{
+    public:
+        npc_putricide_stalker() : CreatureScript("npc_putricide_stalker") { }
+
+    private:
+        CreatureAI* GetAI(Creature* creature) const
+        {
+            return new creature_script_impl (creature);
+        }
+
+        struct creature_script_impl : public ScriptedAI
+        {
+            creature_script_impl(Creature* creature)
+                : ScriptedAI(creature)
+                , stalkerType(0)
+            { }
+
+            uint8 stalkerType;
+
+            void SetData(uint32 type, uint32 data) override
+            {
+                if (type == TYPE_PUTRICIDE_STALKER)
+                    stalkerType = data;
+            }
+
+            uint32 GetData(uint32 type) const override
+            {
+                if (type == TYPE_PUTRICIDE_STALKER)
+                    return stalkerType;
+
+                return 0;
+            }
+        };
+};
+
+class npc_putricide_abomination_vehicle : public CreatureScript
+{
+    public:
+        npc_putricide_abomination_vehicle() : CreatureScript("npc_putricide_abomination_vehicle") { }
+
+    private:
+        CreatureAI* GetAI(Creature* creature) const
+        {
+            return new creature_script_impl(creature);
+        }
+
+        struct creature_script_impl : public VehicleAI
+        {
+            creature_script_impl(Creature* creature) : VehicleAI(creature) { }
+
+            bool CanBeTargetedBySpell(Unit const* caster, SpellInfo const* spellInfo, bool /*implicit*/) const override
+            {
+                if (spellInfo->IsPositive() && caster->ToPlayer() && caster->ToPlayer()->HasSpell(spellInfo->Id))
+                    return false;
+
+                return true;
+            }
+        };
+};
+
+class condition_putricide_ooze_pipe_selector : public ConditionScript
+{
+    public:
+        condition_putricide_ooze_pipe_selector() : ConditionScript("condition_putricide_ooze_pipe_selector") { }
+
+    private:
+        bool OnConditionCheck(Condition* condition, ConditionSourceInfo& sourceInfo)
+        {
+            const Creature* target = sourceInfo.mConditionTargets[0] ? sourceInfo.mConditionTargets[0]->ToCreature() : NULL;
+            return target && target->IsAIEnabled() && target->AI()->GetData(TYPE_PUTRICIDE_STALKER) == DATA_PUDDLE_STALKER_OOZE_PIPE;
+        }
+};
+
+class condition_putricide_ooze_selector : public ConditionScript
+{
+    public:
+        condition_putricide_ooze_selector() : ConditionScript("condition_putricide_ooze_selector") { }
+
+    private:
+        bool OnConditionCheck(Condition* condition, ConditionSourceInfo& sourceInfo)
+        {
+            const Creature* target = sourceInfo.mConditionTargets[0] ? sourceInfo.mConditionTargets[0]->ToCreature() : NULL;
+            return target && target->IsAIEnabled() && target->AI()->GetData(TYPE_PUTRICIDE_STALKER) == DATA_PUDDLE_STALKER_OOZE;
+        }
+};
+
+class condition_putricide_gas_selector : public ConditionScript
+{
+    public:
+        condition_putricide_gas_selector() : ConditionScript("condition_putricide_gas_selector") { }
+
+    private:
+        bool OnConditionCheck(Condition* condition, ConditionSourceInfo& sourceInfo)
+        {
+            const Creature* target = sourceInfo.mConditionTargets[0] ? sourceInfo.mConditionTargets[0]->ToCreature() : NULL;
+            return target && target->IsAIEnabled() && target->AI()->GetData(TYPE_PUTRICIDE_STALKER) == DATA_PUDDLE_STALKER_GAS;
+        }
+};
+
+class spell_putricide_volatile_ooze_adhesive : public SpellScriptLoader
+{
+    public:
+        spell_putricide_volatile_ooze_adhesive() : SpellScriptLoader("spell_putricide_volatile_ooze_adhesive") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+        public:
+            spell_script_impl()
+                : target(nullptr)
+            { }
+
+        private:
+            WorldObject* target;
+
+            void SelectTarget(WorldObjectList& targets)
+            {
+                if (targets.empty())
+                {
+                    FinishCast(SPELL_FAILED_NO_VALID_TARGETS);
+                    return;
+                }
+
+                // Remove all players in abominations
+                targets.remove_if(Trinity::UnitAuraCheck(true, 46598));
+
+                if (!targets.empty())
+                    target = Trinity::Containers::SelectRandomContainerElement(targets);
+
+                // First remove players with protection aura
+                targets.remove_if(Trinity::UnitAuraCheck(true, SPELL_VOLATILE_OOZE_PROTECTION));
+
+                if (!targets.empty())
+                    target = Trinity::Containers::SelectRandomContainerElement(targets);
+
+                // Now remove players with Gaseous Bloat
+                uint32 gasSpellId = sSpellMgr->GetSpellIdForDifficulty(SPELL_GASEOUS_BLOAT, GetCaster());
+
+                targets.remove_if(Trinity::UnitAuraCheck(true, gasSpellId));
+
+                if (!targets.empty())
+                    target = Trinity::Containers::SelectRandomContainerElement(targets);
+
+                targets.clear();
+
+                if (target)
+                    targets.push_back(target);
+            }
+
+            void SetTarget(WorldObjectList& targets)
+            {
+                targets.clear();
+
+                if (target)
+                    targets.push_back(target);
+            }
+
+            void Register() override
+            {
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SelectTarget, EFFECT_0, TARGET_UNIT_SRC_AREA_ENEMY);
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SetTarget, EFFECT_1, TARGET_UNIT_SRC_AREA_ENEMY);
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SetTarget, EFFECT_2, TARGET_UNIT_SRC_AREA_ENEMY);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_gaseous_bloat : public SpellScriptLoader
+{
+    public:
+        spell_putricide_gaseous_bloat() : SpellScriptLoader("spell_putricide_gaseous_bloat") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+        public:
+            spell_script_impl()
+                : target(nullptr)
+            { }
+
+        private:
+            WorldObject* target;
+
+            void SelectTarget(WorldObjectList& targets)
+            {
+                if (targets.empty())
+                {
+                    FinishCast(SPELL_FAILED_NO_VALID_TARGETS);
+                    return;
+                }
+
+                // Remove all players in abominations
+                targets.remove_if(Trinity::UnitAuraCheck(true, 46598));
+
+                if (!targets.empty())
+                    target = Trinity::Containers::SelectRandomContainerElement(targets);
+
+                // First remove players with protection aura
+                targets.remove_if(Trinity::UnitAuraCheck(true, SPELL_GASEOUS_BLOAT_PROTECTION));
+
+                if (!targets.empty())
+                    target = Trinity::Containers::SelectRandomContainerElement(targets);
+
+                // Now remove players with Volatile Ooze Adhesive
+                uint32 adhesiveSpellId = sSpellMgr->GetSpellIdForDifficulty(SPELL_VOLATILE_OOZE_ADHESIVE, GetCaster());
+
+                targets.remove_if(Trinity::UnitAuraCheck(true, adhesiveSpellId));
+
+                if (!targets.empty())
+                    target = Trinity::Containers::SelectRandomContainerElement(targets);
+
+                targets.clear();
+
+                if (target)
+                    targets.push_back(target);
+            }
+
+            void SetTarget(WorldObjectList& targets)
+            {
+                targets.clear();
+
+                if (target)
+                    targets.push_back(target);
+            }
+
+            void Register() override
+            {
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SelectTarget, EFFECT_0, TARGET_UNIT_SRC_AREA_ENEMY);
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SetTarget, EFFECT_1, TARGET_UNIT_SRC_AREA_ENEMY);
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SetTarget, EFFECT_2, TARGET_UNIT_SRC_AREA_ENEMY);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+
+        class aura_script_impl : public AuraScript
+        {
+            PrepareAuraScript(aura_script_impl);
+
+            void HandleExtraEffect(AuraEffect const* /*aurEff*/)
+            {
+                Unit* target = GetTarget();
+
+                if (Unit* caster = GetCaster())
+                    target->RemoveAuraFromStack(GetSpellInfo()->Id, GetCasterGUID());
+            }
+
+            void OnProc(AuraEffect const* /*aurEff*/, ProcEventInfo& eventInfo)
+            {
+                PreventDefaultAction();
+                Unit* originalCaster = GetCaster();
+                Unit* caster = eventInfo.GetActor();
+                Unit* target = eventInfo.GetActionTarget();
+
+                if (target && caster && originalCaster && originalCaster == caster)
+                {
+                    uint32 stack = GetStackAmount();
+                    int32 const mod = (target->GetMap()->GetSpawnMode() & 1) ? 1500 : 1250;
+
+                    int32 dmg = 0;
+
+                    for (uint8 i = 1; i < stack; ++i)
+                        dmg += mod * stack;
+
+                    caster->CastCustomSpell(SPELL_EXPUNGED_GAS, SPELLVALUE_BASE_POINT0, dmg);
+
+                    if (caster->IsAIEnabled())
+                        caster->GetAI()->DoAction(ACTION_ENCOUNTER_SPECIAL);
+                }
+            }
+
+            void Register() override
+            {
+                OnEffectPeriodic += AuraEffectPeriodicFn(aura_script_impl::HandleExtraEffect, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE);
+                OnEffectProc += AuraEffectProcFn(aura_script_impl::OnProc, EFFECT_0, SPELL_AURA_PERIODIC_DAMAGE);
+            }
+        };
+
+        AuraScript* GetAuraScript() const override
+        {
+            return new aura_script_impl();
+        }
+};
+
+class spell_putricide_ooze_eruption_searcher : public SpellScriptLoader
+{
+    public:
+        spell_putricide_ooze_eruption_searcher() : SpellScriptLoader("spell_putricide_ooze_eruption_searcher") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void HandleDummy(SpellEffIndex effIndex)
+            {
+                PreventHitDefaultEffect(effIndex);
+                Unit* target = GetHitUnit();
+                Creature* caster = GetCreatureCaster();
+
+                if (target && caster)
+                {
+                    uint32 adhesiveId = sSpellMgr->GetSpellIdForDifficulty(SPELL_VOLATILE_OOZE_ADHESIVE, caster);
+
+                    if (target->HasAura(adhesiveId))
+                    {
+                        target->RemoveAurasDueToSpell(adhesiveId, caster->GetGUID(), 0, AURA_REMOVE_BY_ENEMY_SPELL);
+                        caster->CastSpell(target, SPELL_OOZE_ERUPTION, true);
+
+                        if (caster->IsAIEnabled())
+                            caster->AI()->DoAction(ACTION_ENCOUNTER_SPECIAL);
+                    }
+                }
+            }
+
+            void Register() override
+            {
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::HandleDummy, EFFECT_0, SPELL_EFFECT_DUMMY);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_slime_puddle : public SpellScriptLoader
+{
+    public:
+        spell_putricide_slime_puddle() : SpellScriptLoader("spell_putricide_slime_puddle") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            class ExactDistanceCheck
+            {
+                public:
+                    ExactDistanceCheck(Unit* source, float dist) : _source(source), _dist(dist) { }
+
+                    bool operator()(WorldObject* unit) const
+                    {
+                        return _source->GetExactDist2d(unit) > _dist;
+                    }
+
+                private:
+                    Unit* _source;
+                    float _dist;
+            };
+
+            void ScaleRange(WorldObjectList& targets)
+            {
+                targets.remove_if(ExactDistanceCheck(GetCaster(), 2.5f * GetCaster()->GetObjectScale()));
+            }
+
+            void Register() override
+            {
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::ScaleRange, EFFECT_0, TARGET_UNIT_DEST_AREA_ENEMY);
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::ScaleRange, EFFECT_1, TARGET_UNIT_DEST_AREA_ENTRY);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+// this is here only because on retail you dont actually enter HEROIC mode for ICC
+class spell_putricide_slime_puddle_aura : public SpellScriptLoader
+{
+    public:
+        spell_putricide_slime_puddle_aura() : SpellScriptLoader("spell_putricide_slime_puddle_aura") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void ReplaceAura()
+            {
+                if (Unit* target = GetHitUnit())
+                    GetCaster()->AddAura((GetCaster()->GetMap()->GetSpawnMode() & 1) ? 72456 : 70346, target);
+            }
+
+            void Register() override
+            {
+                OnHit += SpellHitFn(spell_script_impl::ReplaceAura);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_unstable_experiment : public SpellScriptLoader
+{
+    public:
+        spell_putricide_unstable_experiment() : SpellScriptLoader("spell_putricide_unstable_experiment") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void HandleScript(SpellEffIndex effIndex)
+            {
+                PreventHitDefaultEffect(effIndex);
+                Creature* caster = GetCreatureCaster();
+
+                if (caster && caster->IsAIEnabled())
+                {
+                    uint32 stage = caster->AI()->GetData(DATA_EXPERIMENT_STAGE);
+                    caster->AI()->SetData(DATA_EXPERIMENT_STAGE, stage ^ true);
+
+                    std::list<Creature*> targets;
+                    GetCreatureListWithEntryInGrid(targets, caster, NPC_ABOMINATION_WING_MAD_SCIENTIST_STALKER, 200.0f);
+
+                    for (auto target : targets)
+                        if (target->IsAIEnabled() && target->GetAI()->GetData(TYPE_PUTRICIDE_STALKER) == stage)
+                            caster->CastSpell(target, uint32(GetSpellInfo()->Effects[stage].CalcValue()), true, NULL, NULL, caster->GetGUID());
+                }
+            }
+
+            void Register() override
+            {
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::HandleScript, EFFECT_0, SPELL_EFFECT_SCRIPT_EFFECT);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_choking_gas_bomb : public SpellScriptLoader
+{
+    public:
+        spell_putricide_choking_gas_bomb() : SpellScriptLoader("spell_putricide_choking_gas_bomb") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void HandleScript(SpellEffIndex /*effIndex*/)
+            {
+                uint32 skipIndex = urand(0, 2);
+
+                for (uint32 i = 0; i < 3; ++i)
+                {
+                    if (i == skipIndex)
+                        continue;
+
+                    uint32 spellId = uint32(GetSpellInfo()->Effects[i].CalcValue());
+                    GetCaster()->CastSpell(GetCaster(), spellId, true, NULL, NULL, GetCaster()->GetGUID());
+                }
+            }
+
+            void Register() override
+            {
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::HandleScript, EFFECT_0, SPELL_EFFECT_SCRIPT_EFFECT);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_unbound_plague : public SpellScriptLoader
+{
+    public:
+        spell_putricide_unbound_plague() : SpellScriptLoader("spell_putricide_unbound_plague") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void FilterTargets(WorldObjectList& targets)
+            {
+                if (AuraEffect const* eff = GetCaster()->GetAuraEffect(SPELL_UNBOUND_PLAGUE_SEARCHER, EFFECT_0))
+                {
+                    if (eff->GetTickNumber() < 2)
+                    {
+                        targets.clear();
+                        return;
+                    }
+                }
+
+
+                targets.remove_if(Trinity::UnitAuraCheck(true, sSpellMgr->GetSpellIdForDifficulty(SPELL_UNBOUND_PLAGUE, GetCaster())));
+                Trinity::Containers::RandomResizeList(targets, 1);
+            }
+
+            void HandleScript(SpellEffIndex /*effIndex*/)
+            {
+                if (!GetHitUnit())
+                    return;
+
+                InstanceScript* instance = GetCaster()->GetInstanceScript();
+
+                if (!instance)
+                    return;
+
+                uint32 plagueId = sSpellMgr->GetSpellIdForDifficulty(SPELL_UNBOUND_PLAGUE, GetCaster());
+
+                if (!GetHitUnit()->HasAura(plagueId))
+                {
+                    if (Creature* professor = ObjectAccessor::GetCreature(*GetCaster(), instance->GetGuidData(DATA_PROFESSOR_PUTRICIDE)))
+                    {
+                        if (Aura* oldPlague = GetCaster()->GetAura(plagueId, professor->GetGUID()))
+                        {
+                            if (Aura* newPlague = professor->AddAura(plagueId, GetHitUnit()))
+                            {
+                                newPlague->SetMaxDuration(oldPlague->GetMaxDuration());
+                                newPlague->SetDuration(oldPlague->GetDuration());
+                                oldPlague->Remove();
+                                GetCaster()->RemoveAurasDueToSpell(SPELL_UNBOUND_PLAGUE_SEARCHER);
+                                GetCaster()->CastSpell(GetCaster(), SPELL_PLAGUE_SICKNESS, true);
+                                GetCaster()->CastSpell(GetCaster(), SPELL_UNBOUND_PLAGUE_PROTECTION, true);
+                                professor->CastSpell(GetHitUnit(), SPELL_UNBOUND_PLAGUE_SEARCHER, true);
+                            }
+                        }
+                    }
+                }
+            }
+
+            void Register() override
+            {
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::FilterTargets, EFFECT_0, TARGET_UNIT_SRC_AREA_ALLY);
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::HandleScript, EFFECT_0, SPELL_EFFECT_SCRIPT_EFFECT);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_eat_ooze : public SpellScriptLoader
+{
+    public:
+        spell_putricide_eat_ooze() : SpellScriptLoader("spell_putricide_eat_ooze") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void SelectTarget(WorldObjectList& targets)
+            {
+                if (targets.empty())
+                    return;
+
+                targets.sort(Trinity::ObjectDistanceOrderPred(GetCaster()));
+                WorldObject* target = targets.front();
+                targets.clear();
+                targets.push_back(target);
+            }
+
+            void HandleScript(SpellEffIndex /*effIndex*/)
+            {
+                Creature* target = GetHitCreature();
+
+                if (!target)
+                    return;
+
+                if (Aura* grow = target->GetAura(uint32(GetEffectValue())))
+                {
+                    if (grow->GetStackAmount() < 3)
+                    {
+                        target->RemoveAurasDueToSpell(SPELL_GROW_STACKER);
+                        target->RemoveAura(grow);
+                        target->DespawnOrUnsummon(1);
+                    }
+                    else
+                        grow->ModStackAmount(-3);
+                }
+            }
+
+            void Register() override
+            {
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::HandleScript, EFFECT_0, SPELL_EFFECT_SCRIPT_EFFECT);
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::SelectTarget, EFFECT_0, TARGET_UNIT_DEST_AREA_ENTRY);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_mutated_plague : public SpellScriptLoader
+{
+    public:
+        spell_putricide_mutated_plague() : SpellScriptLoader("spell_putricide_mutated_plague") { }
+
+    private:
+        class aura_script_impl : public AuraScript
+        {
+            PrepareAuraScript(aura_script_impl);
+
+            void HandleTriggerSpell(AuraEffect const* aurEff)
+            {
+                PreventDefaultAction();
+                Unit* caster = GetCaster();
+
+                if (!caster)
+                    return;
+
+                uint32 triggerSpell = GetSpellInfo()->Effects[aurEff->GetEffIndex()].TriggerSpell;
+                SpellInfo const* spell = sSpellMgr->GetSpellInfo(triggerSpell);
+                spell = sSpellMgr->GetSpellForDifficultyFromSpell(spell, caster);
+
+                int32 damage = spell->Effects[EFFECT_0].CalcValue(caster);
+                float multiplier = 2.0f;
+                if (GetTarget()->GetMap()->GetSpawnMode() & 1)
+                    multiplier = 3.0f;
+
+                damage *= int32(pow(multiplier, GetStackAmount()));
+                damage = int32(damage * 1.5f);
+
+                GetTarget()->CastCustomSpell(triggerSpell, SPELLVALUE_BASE_POINT0, damage, GetTarget(), true, NULL, aurEff, GetCasterGUID());
+            }
+
+            void OnRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
+            {
+                uint32 healSpell = uint32(GetSpellInfo()->Effects[EFFECT_0].CalcValue());
+                SpellInfo const* healSpellInfo = sSpellMgr->GetSpellInfo(healSpell);
+
+                if (!healSpellInfo)
+                    return;
+
+                int32 heal = healSpellInfo->Effects[0].CalcValue() * GetStackAmount();
+                GetTarget()->CastCustomSpell(healSpell, SPELLVALUE_BASE_POINT0, heal, GetTarget(), true, NULL, NULL, GetCasterGUID());
+            }
+
+            void Register() override
+            {
+                OnEffectPeriodic += AuraEffectPeriodicFn(aura_script_impl::HandleTriggerSpell, EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL);
+                AfterEffectRemove += AuraEffectRemoveFn(aura_script_impl::OnRemove, EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+            }
+        };
+
+        AuraScript* GetAuraScript() const override
+        {
+            return new aura_script_impl();
+        }
+};
+
+class spell_putricide_mutation_init : public SpellScriptLoader
+{
+    public:
+        spell_putricide_mutation_init() : SpellScriptLoader("spell_putricide_mutation_init") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            SpellCastResult CheckRequirementInternal(SpellCustomErrors& extendedError)
+            {
+                InstanceScript* instance = GetExplTargetUnit()->GetInstanceScript();
+                if (!instance)
+                    return SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+
+                Creature* professor = ObjectAccessor::GetCreature(*GetExplTargetUnit(), instance->GetGuidData(DATA_PROFESSOR_PUTRICIDE));
+                if (!professor)
+                    return SPELL_FAILED_CANT_DO_THAT_RIGHT_NOW;
+
+                if (professor->AI()->GetData(DATA_PHASE) == PHASE_COMBAT_3 || !professor->IsAlive())
+                {
+                    extendedError = SPELL_CUSTOM_ERROR_ALL_POTIONS_USED;
+                    return SPELL_FAILED_CUSTOM_ERROR;
+                }
+
+                if (professor->AI()->GetData(DATA_ABOMINATION))
+                {
+                    extendedError = SPELL_CUSTOM_ERROR_TOO_MANY_ABOMINATIONS;
+                    return SPELL_FAILED_CUSTOM_ERROR;
+                }
+
+                return SPELL_CAST_OK;
+            }
+
+            SpellCastResult CheckRequirement()
+            {
+                if (!GetExplTargetUnit())
+                    return SPELL_FAILED_BAD_TARGETS;
+
+                if (GetExplTargetUnit()->GetTypeId() != TYPEID_PLAYER)
+                    return SPELL_FAILED_TARGET_NOT_PLAYER;
+
+                SpellCustomErrors extension = SPELL_CUSTOM_ERROR_NONE;
+                SpellCastResult result = CheckRequirementInternal(extension);
+
+                if (result != SPELL_CAST_OK)
+                {
+                    Spell::SendCastResult(GetExplTargetUnit()->ToPlayer(), GetSpellInfo(), 0, result, extension);
+                    return result;
+                }
+
+                return SPELL_CAST_OK;
+            }
+
+            void Register() override
+            {
+                OnCheckCast += SpellCheckCastFn(spell_script_impl::CheckRequirement);
+            }
+        };
+
+        class aura_script_impl : public AuraScript
+        {
+            PrepareAuraScript(aura_script_impl);
+
+            void OnRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
+            {
+                uint32 spellId = 70311;
+
+                if (GetTarget()->GetMap()->GetSpawnMode() & 1)
+                    spellId = 71503;
+
+                GetTarget()->CastSpell(GetTarget(), spellId, true);
+            }
+
+            void Register() override
+            {
+                AfterEffectRemove += AuraEffectRemoveFn(aura_script_impl::OnRemove, EFFECT_0, SPELL_AURA_DUMMY, AURA_EFFECT_HANDLE_REAL);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+
+        AuraScript* GetAuraScript() const override
+        {
+            return new aura_script_impl();
+        }
+};
+
+class spell_putricide_mutated_transformation_dismiss : public SpellScriptLoader
+{
+    public:
+        spell_putricide_mutated_transformation_dismiss() : SpellScriptLoader("spell_putricide_mutated_transformation_dismiss") { }
+
+    private:
+        class aura_script_impl : public AuraScript
+        {
+            PrepareAuraScript(aura_script_impl);
+
+            void OnRemove(AuraEffect const* /*aurEff*/, AuraEffectHandleModes /*mode*/)
+            {
+                if (Vehicle* veh = GetTarget()->GetVehicleKit())
+                    veh->RemoveAllPassengers();
+            }
+
+            void Register() override
+            {
+                AfterEffectRemove += AuraEffectRemoveFn(aura_script_impl::OnRemove, EFFECT_0, SPELL_AURA_PERIODIC_TRIGGER_SPELL, AURA_EFFECT_HANDLE_REAL);
+            }
+        };
+
+        AuraScript* GetAuraScript() const override
+        {
+            return new aura_script_impl();
+        }
+};
+
+class spell_putricide_mutated_transformation : public SpellScriptLoader
+{
+    public:
+        spell_putricide_mutated_transformation() : SpellScriptLoader("spell_putricide_mutated_transformation") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void HandleSummon(SpellEffIndex effIndex)
+            {
+                PreventHitDefaultEffect(effIndex);
+                Unit* caster = GetOriginalCaster();
+
+                if (!caster)
+                    return;
+
+                InstanceScript* instance = caster->GetInstanceScript();
+                if (!instance)
+                    return;
+
+                Creature* putricide = ObjectAccessor::GetCreature(*caster, instance->GetGuidData(DATA_PROFESSOR_PUTRICIDE));
+
+                if (!putricide)
+                    return;
+
+                if (putricide->AI()->GetData(DATA_ABOMINATION))
+                {
+                    if (Player* player = caster->ToPlayer())
+                        Spell::SendCastResult(player, GetSpellInfo(), 0, SPELL_FAILED_CUSTOM_ERROR, SPELL_CUSTOM_ERROR_TOO_MANY_ABOMINATIONS);
+
+                    return;
+                }
+
+                uint32 entry = uint32(GetSpellInfo()->Effects[effIndex].MiscValue);
+                SummonPropertiesEntry const* properties = sSummonPropertiesStore.LookupEntry(uint32(GetSpellInfo()->Effects[effIndex].MiscValueB));
+                uint32 duration = uint32(GetSpellInfo()->GetDuration());
+
+                Position pos = caster->GetPosition();
+                TempSummon* summoned = caster->GetMap()->SummonCreature(entry, pos, properties, duration, caster, GetSpellInfo()->Id);
+
+                if (!summoned || !summoned->IsVehicle())
+                    return;
+
+                caster->InterruptNonMeleeSpells(true);
+                summoned->CastSpell(summoned, SPELL_ABOMINATION_VEHICLE_POWER_DRAIN, true);
+                summoned->CastSpell(summoned, SPELL_MUTATED_TRANSFORMATION_DAMAGE, true);
+                caster->CastSpell(summoned, SPELL_MUTATED_TRANSFORMATION_NAME, true);
+
+                caster->EnterVehicle(summoned, 0);    // VEHICLE_SPELL_RIDE_HARDCODED is used according to sniff, this is ok
+                summoned->SetCreatorGUID(caster->GetGUID());
+                putricide->AI()->JustSummoned(summoned);
+            }
+
+            void Register() override
+            {
+                OnEffectHit += SpellEffectFn(spell_script_impl::HandleSummon, EFFECT_0, SPELL_EFFECT_SUMMON);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_mutated_transformation_dmg : public SpellScriptLoader
+{
+    public:
+        spell_putricide_mutated_transformation_dmg() : SpellScriptLoader("spell_putricide_mutated_transformation_dmg") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void FilterTargetsInitial(WorldObjectList& targets)
+            {
+                if (Unit* owner = ObjectAccessor::GetUnit(*GetCaster(), GetCaster()->GetCreatorGUID()))
+                    targets.remove(owner);
+            }
+
+            void Register() override
+            {
+                OnObjectAreaTargetSelect += SpellObjectAreaTargetSelectFn(spell_script_impl::FilterTargetsInitial, EFFECT_0, TARGET_UNIT_SRC_AREA_ALLY);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+class spell_putricide_regurgitated_ooze : public SpellScriptLoader
+{
+    public:
+        spell_putricide_regurgitated_ooze() : SpellScriptLoader("spell_putricide_regurgitated_ooze") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            // the only purpose of this hook is to fail the achievement
+            void ExtraEffect(SpellEffIndex /*effIndex*/)
+            {
+                if (InstanceScript* instance = GetCaster()->GetInstanceScript())
+                    instance->SetData(DATA_NAUSEA_ACHIEVEMENT, uint32(false));
+            }
+
+            void Register() override
+            {
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::ExtraEffect, EFFECT_0, SPELL_EFFECT_APPLY_AURA);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+// Removes aura with id stored in effect value
+class spell_putricide_clear_aura_effect_value : public SpellScriptLoader
+{
+    public:
+        spell_putricide_clear_aura_effect_value() : SpellScriptLoader("spell_putricide_clear_aura_effect_value") { }
+
+    private:
+        class spell_script_impl : public SpellScript
+        {
+            PrepareSpellScript(spell_script_impl);
+
+            void HandleScript(SpellEffIndex effIndex)
+            {
+                PreventHitDefaultEffect(effIndex);
+                uint32 auraId = sSpellMgr->GetSpellIdForDifficulty(uint32(GetEffectValue()), GetCaster());
+                GetHitUnit()->RemoveAurasDueToSpell(auraId);
+            }
+
+            void Register() override
+            {
+                OnEffectHitTarget += SpellEffectFn(spell_script_impl::HandleScript, EFFECT_0, SPELL_EFFECT_SCRIPT_EFFECT);
+            }
+        };
+
+        SpellScript* GetSpellScript() const override
+        {
+            return new spell_script_impl();
+        }
+};
+
+void AddSC_boss_professor_putricide()
+{
+    new boss_professor_putricide();
+    new npc_putricide_gas_cloud();
+    new npc_putricide_volatile_ooze();
+    new npc_putricide_stalker();
+    new npc_putricide_abomination_vehicle();
+
+    new condition_putricide_ooze_pipe_selector();
+    new condition_putricide_ooze_selector();
+    new condition_putricide_gas_selector();
+
+    new spell_putricide_volatile_ooze_adhesive();
+    new spell_putricide_gaseous_bloat();
+    new spell_putricide_ooze_eruption_searcher();
+    new spell_putricide_slime_puddle();
+    new spell_putricide_slime_puddle_aura();
+    new spell_putricide_unstable_experiment();
+    new spell_putricide_choking_gas_bomb();
+    new spell_putricide_unbound_plague();
+    new spell_putricide_eat_ooze();
+    new spell_putricide_mutated_plague();
+    new spell_putricide_mutation_init();
+    new spell_putricide_mutated_transformation_dismiss();
+    new spell_putricide_mutated_transformation();
+    new spell_putricide_mutated_transformation_dmg();
+    new spell_putricide_regurgitated_ooze();
+    new spell_putricide_clear_aura_effect_value();
+}

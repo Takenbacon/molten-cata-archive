@@ -1,0 +1,1 @@
+UPDATE `conditions` SET `NegativeCondition`='0' WHERE (`SourceTypeOrReferenceId`='17') AND (`SourceGroup`='0') AND (`SourceEntry`='54732') AND (`SourceId`='0') AND (`ElseGroup`='0') AND (`ConditionTypeOrReference`='25');

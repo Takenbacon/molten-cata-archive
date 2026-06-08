@@ -1,0 +1,2 @@
+UPDATE creature SET spawntimesecs = 180 WHERE id IN (SELECT entry FROM creature_template WHERE npcflag & 8192);
+UPDATE creature_template SET mechanic_immune_mask = mechanic_immune_mask | 1 | 1024 | 64 WHERE npcflag & 8192;

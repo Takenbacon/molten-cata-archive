@@ -1,0 +1,2 @@
+ALTER TABLE `gameobject_template` ADD COLUMN `currencyId` smallint(5) unsigned NOT NULL default '0' AFTER `questItem6`;
+ALTER TABLE `gameobject_template` ADD COLUMN `currencyCnt` smallint(5) unsigned NOT NULL default '0' AFTER `currencyId`;

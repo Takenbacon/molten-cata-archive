@@ -1,0 +1,5 @@
+-- [SQL] [10436] Npcs - Pogeyan spawned
+UPDATE `creature_template` SET `minlevel` = 28, `maxlevel` = 28, `faction_A` = 189, `faction_H` = 189, `speed_walk` = 0.5, `speed_run` = 0.742857, `rank` = 4, `mindmg` = 29, `maxdmg` = 44, `attackpower` = 11, `dmg_multiplier` = 42.2, `baseattacktime` = 1818, `unit_flags` = 80, `family` = 2, `type` = 1, `WDBVerified` = 15595 WHERE `entry` = 51663;
+DELETE FROM `creature` WHERE `id` = 51663;
+INSERT INTO `creature` (`guid`, `id`, `map`, `spawnMask`, `phaseMask`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `spawndist`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`) VALUES
+(316904, 51663, 0, 1, 1, 0, 1, -11801.9, 255.149, 14.3333, 0.342761, 28800, 8, 0, 1464, 1512, 1, 0, 0, 0);

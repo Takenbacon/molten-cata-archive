@@ -1,0 +1,328 @@
+/* Mottled Boar (npcID: 3098) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2785
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3098;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3098 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3098, 0, 0, 0, 0, 0, 100, 0, 4000, 5000, 11000, 12000, 11, 79581, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Mottled Boar - Cast Angry Snort");
+
+/* Northwatch Scout (npcID: 39317) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2787
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39317;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39317 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39317, 0, 0, 0, 1, 0, 100, 0, 1, 1, 120000, 120000, 11, 58506, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Scout - Cast Stealth"),
+(39317, 0, 1, 0, 0, 0, 100, 1, 1000, 1000, 0, 0, 28, 58506, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Scout - Remove Stealth IC"),
+(39317, 0, 2, 0, 9, 0, 100, 0, 5, 30, 2000, 2000, 11, 6660, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Scout - Cast Shoot"),
+(39317, 0, 3, 0, 9, 0, 100, 0, 0, 5, 9000, 12000, 11, 79584, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Scout - Cast Fan of Knives");
+
+/* Scorpid Worker (npcID: 3124) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2788
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 3124;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3124 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3124, 0, 0, 0, 0, 0, 100, 0, 5000, 6000, 26000, 28000, 11, 6751, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Scorpid Worker - Cast Weak Poison");
+
+/* Sarkoth (npcID: 3281) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2789
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3281;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3281 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3281, 0, 0, 0, 0, 0, 100, 0, 4000, 5000, 25000, 26000, 11, 79607, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Sarkoth - Cast Venom Splash");
+
+/* Felstalker (npcID: 3102) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2790
+UPDATE `creature_template` SET `npcflag` = 0, `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3102;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3102 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3102, 0, 0, 0, 0, 0, 100, 0, 7000, 8000, 15000, 16000, 11, 79616, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Felstalker - Cast Drain Life");
+
+/* Yarrog Baneshadow (npcID: 3183) will now use his abilities */
+-- https://www.warmane.com/bugtracker/report/2791
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3183;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3183 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3183, 0, 0, 0, 0, 0, 100, 0, 3000, 6000, 15000, 24000, 11, 35913, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Yarrog Baneshadow - Cast Fel Fireball"),
+(3183, 0, 1, 0, 0, 0, 100, 0, 8000, 12000, 30000, 40000, 11, 37628, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Yarrog Baneshadow - Cast Fel Immolate");
+
+/* Surf Crawler (npcID: 3106) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2792
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3106;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3106 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3106, 0, 0, 0, 0, 0, 100, 0, 5000, 7000, 14000, 17000, 11, 78744, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Surf Crawler - Cast Bubblebeam");
+
+/* Mature Surf Crawler (npcID: 3107) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2793
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3107;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3107 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3107, 0, 0, 0, 0, 0, 100, 0, 5000, 7000, 14000, 17000, 11, 78744, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Mature Surf Crawler - Cast Bubblebeam");
+
+/* Pygmy Surf Crawler (npcID: 39004) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2794
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 39004;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39004 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39004, 0, 0, 0, 0, 0, 100, 0, 2000, 3000, 11000, 14000, 11, 79765, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Pygmy Surf Crawler - Cast Bubble Blast");
+
+/* Encrusted Surf Crawler (npcID: 3108) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2796
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3108;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3108 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3108, 0, 0, 0, 2, 0, 100, 0, 0, 80, 40000, 40000, 11, 79840, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Encrusted Surf Crawler - Cast Harden");
+
+/* Dustwind Pillager (npcID: 3108) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2797
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3116;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3116 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3116, 0, 0, 0, 0, 0, 100, 0, 9000, 10000, 20000, 30000, 11, 80215, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Dustwind Pillager - Cast Dustwind"),
+(3116, 0, 1, 0, 0, 0, 100, 0, 3000, 5000, 25000, 35000, 11, 3147, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Dustwind Pillager - Cast Rend Flesh");
+
+/* Dustwind Harpy (npcID: 3115) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2798
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3115;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3115 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3115, 0, 0, 0, 0, 0, 100, 0, 9000, 10000, 20000, 30000, 11, 80215, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Dustwind Harpy - Cast Dustwind"),
+(3115, 0, 1, 0, 0, 0, 100, 0, 3000, 4000, 12000, 15000, 11, 77522, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Dustwind Harpy - Cast Swoop");
+
+/* Dustwind Savage (npcID: 3117) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2800
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3117;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3117 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3117, 0, 0, 0, 0, 0, 100, 0, 9000, 10000, 20000, 30000, 11, 80215, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Dustwind Savage - Cast Dustwind"),
+(3117, 0, 1, 0, 0, 0, 100, 0, 2000, 4000, 30000, 35000, 11, 75930, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Dustwind Savage - Cast Mangle");
+
+/* Dustwind Storm Witch (npcID: 3118) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2801
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3118;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3118 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3118, 0, 0, 0, 0, 0, 100, 0, 9000, 10000, 20000, 30000, 11, 80215, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Dustwind Storm Witch - Cast Dustwind"),
+(3118, 0, 1, 0, 0, 0, 100, 0, 1, 1, 12000, 15000, 11, 77160, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Dustwind Storm Witch - Cast Nimbus Bolt"),
+(3118, 0, 2, 0, 0, 0, 100, 0, 5000, 6000, 18000, 24000, 11, 12058, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Dustwind Storm Witch - Cast Chain Lightning");
+
+/* Burning Blade Thug (npcID: 3195) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2802
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 3195;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3195 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3195, 0, 0, 0, 0, 0, 100, 0, 2000, 5000, 12000, 15000, 11, 80146, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Thug - Cast Bonk"),
+(3195, 0, 1, 0, 0, 0, 100, 0, 9000, 11000, 9000, 11000, 11, 80182, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Thug - Cast Uppercut"),
+(3195, 0, 2, 0, 0, 0, 100, 0, 15000, 15000, 70000, 80000, 11, 80174, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Thug - Cast Felblood");
+
+/* Burning Blade Neophyte (npcID: 3196) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2803
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 3196;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3196 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3196, 0, 0, 0, 0, 0, 100, 0, 2000, 4000, 14000, 16000, 11, 79932, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Neophyte - Cast Shadow Bolt"),
+(3196, 0, 1, 0, 0, 0, 100, 0, 1, 1, 1800000, 1800000, 11, 79954, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Neophyte - Cast Fel Armor"),
+(3196, 0, 2, 0, 0, 0, 100, 0, 15000, 15000, 70000, 80000, 11, 80174, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Neophyte - Cast Felblood");
+
+/* Burning Blade Cultist (npcID: 3199) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2804
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 3199;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3199 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3199, 0, 0, 0, 11, 0, 100, 0, 0, 0, 0, 0, 11, 11939, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Cultist - Cast Summon Imp"),
+(3199, 0, 1, 0, 0, 0, 100, 0, 4000, 5000, 15000, 16000, 11, 79938, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Cultist - Cast Incinerate"),
+(3199, 0, 2, 0, 0, 0, 100, 0, 15000, 15000, 70000, 80000, 11, 80174, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Burning Blade Cultist - Cast Felblood");
+
+/* Swollen Voidwalker (npcID: 39603) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2805
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39603;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39603 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39603, 0, 0, 0, 0, 0, 100, 0, 5000, 6000, 17000, 21000, 11, 80132, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Swollen Voidwalker - Cast Unbound Darkness");
+
+/* Northwatch Lug (npcID: 39245) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2807
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39245;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39245 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39245, 0, 0, 0, 0, 0, 100, 0, 8000, 9000, 8000, 9000, 11, 75356, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Lug - Cast Fisticuffs");
+
+/* Northwatch Lug (npcID: 39249) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2808
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39249;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39249 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39249, 0, 0, 0, 0, 0, 100, 0, 8000, 9000, 8000, 9000, 11, 75356, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Lug - Cast Fisticuffs");
+
+/* Northwatch Ranger (npcID: 39261) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2809
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39261;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39261 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39261, 0, 0, 0, 9, 0, 100, 0, 0, 5, 3000, 3000, 46, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Ranger - Run away if too near"),
+(39261, 0, 1, 0, 9, 0, 100, 0, 30, 100, 1000, 1000, 46, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Ranger - Follow the enemy if too far away"),
+(39261, 0, 2, 0, 9, 0, 100, 0, 5, 35, 9000, 12000, 11, 78754, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Ranger - Cast Arcane Shot"),
+(39261, 0, 3, 0, 9, 0, 100, 0, 5, 30, 1600, 1800, 11, 6660, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Ranger - Cast Shoot"),
+(39261, 0, 4, 0, 9, 0, 100, 0, 0, 5, 15000, 15000, 11, 22910, 4, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Ranger - Cast Immolation Trap");
+
+/* Northwatch Infantryman (npcID: 39260) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2810
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39260;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39260 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39260, 0, 0, 0, 9, 0, 100, 0, 5, 45, 6000, 6000, 11, 78894, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Infantryman - Cast Leaping Cleave"),
+(39260, 0, 1, 0, 2, 0, 100, 0, 0, 80, 14000, 18000, 11, 78826, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Infantryman - Cast Evasion");
+
+/* Lieutenant Palliter (npcID: 39269) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2811
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39269;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39269 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39269, 0, 0, 0, 9, 0, 100, 0, 5, 45, 6000, 6000, 11, 78894, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Lieutenant Palliter - Cast Leaping Cleave"),
+(39269, 0, 1, 0, 0, 0, 100, 0, 1, 1, 120000, 120000, 11, 79733, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Lieutenant Palliter - Cast Commanding Shout"),
+(39269, 0, 2, 0, 0, 0, 100, 0, 6000, 8000, 12000, 15000, 11, 79732, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Lieutenant Palliter - Cast Shield Bash");
+
+/* Northwatch Marine (npcID: 39267) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2812
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` IN (39267,42776);
+UPDATE `creature_template` SET `speed_walk` = 0.001, `speed_run` = 0.001, `unit_flags` = 33685508 WHERE `entry` = 42776;
+DELETE FROM `smart_scripts` WHERE `entryorguid` IN (39267,42776) AND `source_type`= 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39267, 0, 0, 0, 0, 0, 100, 0, 5000, 8000, 11000, 12000, 11, 9080, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Marine - Cast Hamstring"),
+(39267, 0, 1, 0, 0, 0, 100, 0, 15000, 16000, 25000, 30000, 11, 79726, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Marine - Cast Ticking Time Bomb"),
+(42776, 0, 0, 0, 1, 0, 100, 1, 2000, 2000, 0, 0, 11, 79728, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Ticking Time Bomb - Cast Explosion"),
+(42776, 0, 1, 0, 0, 0, 100, 1, 1, 1, 0, 0, 37, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Ticking Time Bomb - Despawn");
+
+/* Northwatch Sharpshooter (npcID: 39268) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2813
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39268;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39268 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39268, 0, 0, 0, 9, 0, 100, 0, 0, 5, 3000, 3000, 46, 20, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Sharpshooter - Run away if too near"),
+(39268, 0, 1, 0, 9, 0, 100, 0, 30, 100, 1000, 1000, 46, 5, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Northwatch Sharpshooter - Follow the enemy if too far away"),
+(39268, 0, 2, 0, 9, 0, 100, 0, 5, 30, 14000, 18000, 11, 79721, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Sharpshooter - Cast Explosive Shot"),
+(39268, 0, 3, 0, 9, 0, 100, 0, 5, 30, 1600, 2000, 11, 6660, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Sharpshooter - Cast Shoot"),
+(39268, 0, 4, 0, 0, 0, 100, 0, 1, 1, 30000, 30000, 11, 79719, 4, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Northwatch Sharpshooter - Cast Pinpoint");
+
+/* Drowned Kul Tiras Sailor (npcID: 37911) will now lying on ground correctly */
+-- https://www.warmane.com/bugtracker/report/2814
+UPDATE `creature_template` SET `unit_flags2` = 2049 WHERE `entry` = 37911;
+
+/* Drowned Kul Tiras Marine (npcID: 37912) will now lying on ground correctly */
+-- https://www.warmane.com/bugtracker/report/2815
+UPDATE `creature_template` SET `unit_flags2` = 2049 WHERE `entry` = 37912;
+
+/* Foaming Sea Elemental (npcID: 39272) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2816
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39272;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39272 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39272, 0, 0, 0, 0, 0, 100, 0, 1, 1, 12000, 14000, 11, 32011, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Foaming Sea Elemental - Cast Water Bolt"),
+(39272, 0, 1, 0, 0, 0, 100, 0, 8000, 9000, 22000, 24000, 11, 79831, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Foaming Sea Elemental - Cast Wave Crash");
+
+/* Dreadmaw Toothgnasher (npcID: 39452) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2817
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 39452;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39452 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39452, 0, 0, 0, 0, 0, 100, 0, 5000, 5000, 15000, 16000, 11, 12166, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Dreadmaw Toothgnasher - Cast Muscle Tear");
+
+/* Dreadmaw Crocolisk (npcID: 3110) will now drop correctly Durotar Crocolisk Tooths (itemID: 60615) */
+-- https://www.warmane.com/bugtracker/report/2818
+DELETE FROM `creature_loot_template` WHERE `entry` = 3110 AND `item` = 60615;
+INSERT INTO `creature_loot_template` (`entry`, `item`, `ChanceOrQuestChance`, `lootmode`, `groupid`, `mincountOrRef`, `maxcount`) VALUES 
+(3110, 60615, -40, 1, 0, 25, 40);
+
+/* Razormane Quilboar (npcID: 3111) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2836
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3111;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3111 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3111, 0, 0, 0, 0, 0, 100, 0, 5000, 5000, 15000, 16000, 11, 80146, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Razormane Quilboar - Cast Bonk"),
+(3111, 0, 1, 0, 0, 0, 100, 0, 1, 1, 300000, 300000, 11, 5280, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Quilboar - Cast Razor Mane");
+
+/* Razormane Scout (npcID: 3112) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2837
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3112;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3112 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3112, 0, 0, 0, 0, 0, 100, 0, 1, 1, 3000, 3000, 11, 80149, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Razormane Scout - Cast Bonk"),
+(3112, 0, 1, 0, 0, 0, 100, 0, 1, 1, 300000, 300000, 11, 5280, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Scout - Cast Razor Mane"),
+(3112, 0, 2, 0, 9, 0, 100, 0, 0, 5, 6000, 6000, 46, 15, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Scout - Move if too near"),
+(3112, 0, 3, 0, 9, 0, 100, 0, 5, 50, 1000, 1000, 46, 2, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Scout - Follow enemies");
+
+/* Razormane Dustrunner (npcID: 3113) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2838
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3113;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3113 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3113, 0, 0, 0, 0, 0, 100, 0, 1, 1, 30000, 35000, 11, 6950, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Razormane Dustrunner - Cast Faerie Fire"),
+(3113, 0, 1, 0, 0, 0, 100, 0, 1, 1, 300000, 300000, 11, 5280, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Dustrunner - Cast Razor Mane"),
+(3113, 0, 2, 0, 0, 0, 100, 0, 2, 2, 13000, 15000, 11, 9739, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Razormane Dustrunner - Cast Wrath");
+
+/* Razormane Battleguard (npcID: 3114) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2839
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 3114;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3114 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3114, 0, 0, 0, 0, 0, 100, 0, 1, 1, 120000, 120000, 11, 32064, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Battleguard - Cast Battle Shout"),
+(3114, 0, 1, 0, 0, 0, 100, 0, 2, 2, 300000, 300000, 11, 5280, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Battleguard - Cast Razor Mane"),
+(3114, 0, 2, 0, 0, 0, 100, 0, 2000, 4000, 13000, 14000, 11, 77558, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Razormane Battleguard - Cast Bloody Strike"),
+(3114, 0, 3, 0, 2, 0, 100, 0, 0, 60, 120000, 120000, 11, 8599, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Razormane Battleguard - Cast Enrage");
+
+/* Screamslash (npcID: 39385) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2840
+UPDATE `creature_template` SET `unit_flags` = 67141632, `AIName` = 'SmartAI' WHERE `entry` = 39385;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 39385 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(39385, 0, 0, 0, 0, 0, 100, 0, 2000, 5000, 28000, 32000, 11, 13443, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Screamslash - Cast Rend"),
+(39385, 0, 1, 0, 9, 0, 100, 0, 5, 25, 15000, 15000, 11, 6268, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Screamslash - Cast Rushing Charge");
+
+/* Venomtail Scorpid (npcID: 3127) will now use its ability */
+-- https://www.warmane.com/bugtracker/report/2841
+UPDATE `creature_template` SET `unit_flags` = 67141632, `AIName` = 'SmartAI' WHERE `entry` = 3127;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3127 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3127, 0, 0, 0, 0, 0, 100, 0, 6000, 7000, 20000, 22000, 11, 79607, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Venomtail Scorpid - Cast Venom Splash");
+
+/* Sand Shark (npcID: 5435) will now use its ability and spawn correctly */
+-- https://www.warmane.com/bugtracker/report/2842
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 5435;
+DELETE FROM `creature` WHERE `id`=5435;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 5435 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(5435, 0, 0, 0, 0, 0, 100, 0, 9000, 12000, 13000, 15000, 11, 3391, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Sand Shark - Cast Thrash");
+INSERT INTO `creature` (`id`,`map`,`areaId`,`spawnMask`,`phaseMask`,`modelid`,`equipment_id`,`position_x`,`position_y`,`position_z`,`orientation`,`spawntimesecs`,`spawndist`,`currentwaypoint`,`curhealth`,`curmana`,`MovementType`,`npcflag`,`unit_flags`,`dynamicflags`) VALUES
+(5435, 0, 0, 1, 1, 0, 0, 2822.48, 2054.12, -48.8547, 6.02844, 300, 7.786, 0, 1, 0, 1, 0, 0, 0),
+(5435, 0, 0, 1, 1, 0, 0, 3213.59, 1302.7, -49.3019, 0.705163, 300, 7.786, 0, 1, 0, 1, 0, 0, 0),
+(5435, 0, 0, 1, 1, 0, 0, 3245.98, 509.615, -49.2072, 1.51174, 300, 7.786, 0, 1, 0, 1, 0, 0, 0),
+(5435, 1, 0, 1, 1, 0, 0, -938.99, -5823.65, -18.488, 3.07026, 300, 7.786, 0, 1, 0, 1, 0, 0, 0);
+
+/* Geolord Mottle (npcID: 5826) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2843
+UPDATE `creature_template` SET `unit_flags` = 32832, `AIName` = 'SmartAI' WHERE `entry` = 5826;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 5826 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(5826, 0, 0, 0, 0, 0, 100, 0, 1, 1, 30000, 35000, 11, 79927, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Geolord Mottle - Cast Earth Shield"),
+(5826, 0, 1, 0, 0, 0, 100, 0, 9000, 11000, 18000, 22000, 11, 80117, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Geolord Mottle - Cast Earth Spike");
+
+/* Gazz'uz (npcID: 3204) will now use its abilities and spawn correctly */
+-- https://www.warmane.com/bugtracker/report/2844
+UPDATE `creature_template` SET `AIName` = 'SmartAI' WHERE `entry` = 3204;
+DELETE FROM `creature` WHERE `id` = 3204;
+DELETE FROM `smart_scripts` WHERE `entryorguid` = 3204 AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(3204, 0, 0, 0, 0, 0, 100, 0, 1, 1, 1800000, 1800000, 11, 20798, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Gazz'uz - Cast Demon Skin"),
+(3204, 0, 1, 0, 0, 0, 100, 0, 8000, 9000, 12000, 13000, 11, 20791, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Gazz'uz - Cast Shadow Bolt");
+INSERT INTO `creature` (`id`, `map`, `spawnMask`, `phaseMask`, `modelid`, `equipment_id`, `position_x`, `position_y`, `position_z`, `orientation`, `spawntimesecs`, `spawndist`, `currentwaypoint`, `curhealth`, `curmana`, `MovementType`, `npcflag`, `unit_flags`, `dynamicflags`) VALUES 
+(3204, 1, 1, 1, 240, 2, 1469.72, -4705.39, 2.204, 2.394, 120, 0, 0, 178, 382, 0, 0, 0, 0);
+
+/* Felweaver Scornn (npcID: 5822) will now use its abilities */
+-- https://www.warmane.com/bugtracker/report/2845
+UPDATE `creature_template` SET `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 5822;
+UPDATE `creature_template` SET `faction_A` = 29, `faction_H` = 29, `unit_flags` = 32768, `AIName` = 'SmartAI' WHERE `entry` = 17648;
+DELETE FROM `smart_scripts` WHERE `entryorguid` IN (5822,17648) AND `source_type` = 0;
+INSERT INTO `smart_scripts` (`entryorguid`, `source_type`, `id`, `link`, `event_type`, `event_phase_mask`, `event_chance`, `event_flags`, `event_param1`, `event_param2`, `event_param3`, `event_param4`, `action_type`, `action_param1`, `action_param2`, `action_param3`, `action_param4`, `action_param5`, `action_param6`, `target_type`, `target_param1`, `target_param2`, `target_param3`, `target_x`, `target_y`, `target_z`, `target_o`, `comment`) VALUES 
+(5822, 0, 0, 0, 0, 0, 100, 0, 1, 1, 1800000, 1800000, 11, 79934, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Felweaver Scornn - Cast Demon Armor"),
+(5822, 0, 1, 0, 0, 0, 100, 0, 4000, 5000, 14000, 16000, 11, 79933, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Felweaver Scornn - Cast Drain Life"),
+(5822, 0, 2, 0, 11, 0, 100, 0, 0, 0, 0, 0, 11, 30842, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, "Felweaver Scornn - Cast Summon Felhunter"),
+(17648, 0, 0, 0, 0, 0, 100, 0, 5000, 6000, 15000, 16000, 11, 79619, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, "Felhunter Minion - Cast Drain Life");

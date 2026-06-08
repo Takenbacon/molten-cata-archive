@@ -1,0 +1,2 @@
+-- [SQL and c++] [Kysio's report] Goblin - Mount vendor Kall Worthaton in Orgrimmar will now sell Goblin Trikes
+UPDATE `creature_template` SET `npcflag` = `npcflag`|'128', `ScriptName` = 'npc_mount_vendor' WHERE `entry` = '48510';

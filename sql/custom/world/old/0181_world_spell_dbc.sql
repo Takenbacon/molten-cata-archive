@@ -1,0 +1,1 @@
+ALTER TABLE `spell_dbc` ADD COLUMN `attributesEx10` int(10) unsigned NOT NULL DEFAULT '0' AFTER `attributesEx9`;

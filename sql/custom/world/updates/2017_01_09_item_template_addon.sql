@@ -1,0 +1,1 @@
+INSERT INTO `item_template_addon` (`Id`, `FlagsCu`, `FoodType`, `MinMoneyLoot`, `MaxMoneyLoot`, `SpellPPMChance`) VALUES ('32471', '0', '0', '0', '0', '2');

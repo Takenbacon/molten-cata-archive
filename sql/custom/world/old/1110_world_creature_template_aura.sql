@@ -1,0 +1,1 @@
+DELETE FROM `creature_template_aura` WHERE `entry` = 24110;

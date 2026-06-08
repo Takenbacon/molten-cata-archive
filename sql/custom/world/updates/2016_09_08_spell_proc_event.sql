@@ -1,0 +1,1 @@
+UPDATE `spell_proc_event` SET `SpellFamilyMask1`='524288' WHERE entry IN(16176, 16235);

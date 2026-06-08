@@ -1,0 +1,1 @@
+UPDATE `conditions` SET `ConditionTarget`='1' WHERE (`SourceTypeOrReferenceId`='22') AND (`SourceGroup`='4') AND (`SourceEntry`='35412') AND (`SourceId`='0') AND (`ElseGroup`='0') AND (`ConditionTypeOrReference`='1') AND (`ConditionTarget`='0') AND (`ConditionValue1`='68290') AND (`ConditionValue2`='0') AND (`ConditionValue3`='0');

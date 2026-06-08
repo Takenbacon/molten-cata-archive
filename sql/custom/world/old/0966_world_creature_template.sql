@@ -1,0 +1,2 @@
+-- [SQL] [11444] Npcs - Francis Greene will now have flight path to connect directly to Ironforge and Voldrin's Hold in Vashj'ir
+UPDATE `creature_template` SET `npcflag` = 8192, `mindmg` = 500, `maxdmg` = 750, `attackpower` = 187, `dmg_multiplier` = 35, `baseattacktime` = 2000, `unit_class` = 1, `WDBVerified` = 15595 WHERE `entry` = 43290;

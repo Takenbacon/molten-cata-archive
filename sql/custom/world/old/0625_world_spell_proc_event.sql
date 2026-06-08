@@ -1,0 +1,1 @@
+UPDATE spell_proc_event SET customChance = 100 WHERE entry = 44445; -- Hot Streak

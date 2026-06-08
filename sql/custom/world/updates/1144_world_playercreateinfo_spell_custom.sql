@@ -1,0 +1,1 @@
+INSERT INTO `playercreateinfo_spell_custom` (`spell`, `racemask`, `classmask`, `note`) VALUES (1949, 2098135, 256, '(PVP) Hellfire');

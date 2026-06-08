@@ -1,0 +1,2 @@
+-- [SQL] [9671] Quests - Crystals of Power fixed
+UPDATE `gameobject_template` SET `flags` = 0, `data0` = 43, `data1` = `entry` WHERE `entry` BETWEEN 164658 AND 164661 OR `entry` BETWEEN 164778 AND 164781;

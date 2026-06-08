@@ -1,0 +1,2 @@
+-- [SQL] [12478] Npcs - Stormwind Guards duplicate of Elwynn Guards in Ridgepoint Tower, Elwynn Forest have been removed
+DELETE FROM `creature` WHERE `id` = 1423 AND `guid` IN (253451, 253158, 254992, 252892, 254731, 81362, 255252);

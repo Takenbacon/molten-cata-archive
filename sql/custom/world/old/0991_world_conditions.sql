@@ -1,0 +1,2 @@
+-- [SQL] [Blue's report] [12721] General - Dual Talent Specialization level requirement corrected (query by Raufen)
+DELETE FROM `conditions` WHERE `ConditionTypeOrReference` = 27 AND `ConditionValue1` = 40;

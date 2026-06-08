@@ -1,0 +1,2 @@
+-- [SQL] [Kysio's report] Professions - Only one Engineering specialization is now allowed at a time - (TODO: core) upon unlearning specialization core should remove quests 3526, 3629, 3630, 3632, 3633, 3634, 3635, 3637, 4181, 29475, 29476, 29477
+UPDATE `quest_template` SET `ExclusiveGroup` = 3526 WHERE `title` = 'gnome engineering' OR `title` = 'goblin engineering' OR `title` = 'gnomish engineering';

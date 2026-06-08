@@ -1,0 +1,13 @@
+ALTER TABLE `archaeology_digsite_coords` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `creature_formations` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `dbc_researchsite` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `disables` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `disenchant_loot_template` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `guild_rewards` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `guild_xp_for_level` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `playercreateinfo_action` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `quest_poi` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `quest_poi_points` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `spell_group` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `spell_linked_spell` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+ALTER TABLE `spell_pet_auras` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;

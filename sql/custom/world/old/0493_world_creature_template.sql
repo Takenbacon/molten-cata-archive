@@ -1,0 +1,2 @@
+-- [SQL] [Implex' report] [10179] Npcs - Doom Lord Kazzak level, health and gold loot corrected
+UPDATE `creature_template` SET `minlevel` = 73, `maxlevel` = 73, `exp` = 1, `faction_A` = 90, `faction_H` = 90, `unit_class` = 1, `mingold` = 502690, `maxgold` = 631022 WHERE `entry` = 18728;

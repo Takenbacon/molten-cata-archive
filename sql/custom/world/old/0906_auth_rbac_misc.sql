@@ -1,0 +1,38 @@
+INSERT INTO `rbac_permissions` (`id`, `name`) VALUES
+  (1030, 'Command: reload npc_gossip'),
+  (1031, 'Command: reload creature_ai_summons'),
+  (1032, 'Command: reload gameobject_scripts'),
+  (1033, 'Command: reload gossip_scripts'),
+  (1034, 'Command: reload npc_set_deathstate'),
+  (1035, 'Command: channel_set_public'),
+  (1036, 'Command: flusharenapoints'),
+  (1037, 'Command: hover'),
+  (1038, 'Command: start'),
+  (1039, 'Command: suspect'),
+  (1040, 'Command: unsuspect'),
+  (1041, 'Command: bg'),
+  (1042, 'Command: bg queue'),
+  (1043, 'Command: bg stats'),
+  (1044, 'Command: bg stats full'),
+  (1045, 'Command: bg stats clear'),
+  (1046, 'Command: bg stats random');
+
+INSERT INTO `rbac_linked_permissions` (`id`, `linkedId`) VALUES
+  (192, 1030),
+  (192, 1031),
+  (192, 1032),
+  (192, 1033),
+  (192, 1034),
+  (192, 1035),
+  (192, 1036),
+  (192, 1037),
+  (192, 1038),
+  (192, 1039),
+  (192, 1040),
+  (192, 1041),
+  (192, 1042),
+  (192, 1043),
+  (192, 1044),
+  (192, 1045),
+  (192, 1046);
+

@@ -1,0 +1,16 @@
+-- [SQL] [Blue's report] Quests - The Future of the Rockpool: Abandoned Bloodwash Crate gossip corrected
+DELETE FROM `npc_text` WHERE `ID` IN (16059, 16060);
+INSERT INTO `npc_text` (`ID`, `text0_0`, `text0_1`, `lang0`, `prob0`, `em0_0`, `em0_1`, `em0_2`, `em0_3`, `em0_4`, `em0_5`, `text1_0`, `text1_1`, `lang1`, `prob1`, `em1_0`, `em1_1`, `em1_2`, `em1_3`, `em1_4`, `em1_5`, `text2_0`, `text2_1`, `lang2`, `prob2`, `em2_0`, `em2_1`, `em2_2`, `em2_3`, `em2_4`, `em2_5`, `text3_0`, `text3_1`, `lang3`, `prob3`, `em3_0`, `em3_1`, `em3_2`, `em3_3`, `em3_4`, `em3_5`, `text4_0`, `text4_1`, `lang4`, `prob4`, `em4_0`, `em4_1`, `em4_2`, `em4_3`, `em4_4`, `em4_5`, `text5_0`, `text5_1`, `lang5`, `prob5`, `em5_0`, `em5_1`, `em5_2`, `em5_3`, `em5_4`, `em5_5`, `text6_0`, `text6_1`, `lang6`, `prob6`, `em6_0`, `em6_1`, `em6_2`, `em6_3`, `em6_4`, `em6_5`, `text7_0`, `text7_1`, `lang7`, `prob7`, `em7_0`, `em7_1`, `em7_2`, `em7_3`, `em7_4`, `em7_5`, `WDBVerified`) VALUES
+(16059, "<These baby Rockpool murlocs seem to have been abandoned here.>",'','0','100','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','1'),
+(16060, "<These baby Rockpool murlocs seem to have been abandoned here.$b$bYou suspect that they are in trouble, and that Neptool would want you to bring them back to the ocean, where they stand a chance of escaping the naga.>",'','0','1','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','','','0','0','0','0','0','0','0','0','1');
+DELETE FROM `gossip_menu_option` WHERE `menu_id` = 11507;
+INSERT INTO `gossip_menu_option` (`menu_id`, `id`, `option_icon`, `option_text`, `option_id`, `npc_option_npcflag`, `action_menu_id`, `action_poi_id`, `box_coded`, `box_money`, `box_text`) VALUES
+(11507, 0, 0, "<Help the Rockpool tadpoles.>", 1, 0, 0, 0, 0, 0, ""),
+(11507, 1, 0, "<Leave them to fend for themselves.>", 1, 0, 0, 0, 0, 0, ""),
+(11507, 2, 0, "<Continue helping the Rockpool tadpoles.>", 1, 0, 0, 0, 0, 0, "");
+DELETE FROM `conditions` WHERE `SourceGroup` = 11507 AND `SourceTypeOrReferenceId` IN (14, 15);
+INSERT INTO `conditions` (`SourceTypeOrReferenceId`, `SourceGroup`, `SourceEntry`, `ElseGroup`, `ConditionTypeOrReference`, `ConditionValue1`, `ConditionValue2`, `ConditionValue3`, `ErrorTextId`, `ScriptName`, `Comment`) VALUES
+(14, 11507, 16060, 0, 8, 25703, 0, 0, 0, "", "Show gossip if player has quest rewarded"),
+(15, 11507, 0, 0, 8, 25703, 0, 0, 0, "", "Show gossip if player has quest rewarded"),
+(15, 11507, 1, 0, 8, 25703, 0, 0, 0, "", "Show gossip if player has quest rewarded"),
+(15, 11507, 2, 0, 8, 25703, 0, 0, 0, "", "Show gossip if player has quest rewarded");

@@ -1,0 +1,2 @@
+-- [SQL] [Implex' report] [9453] Items - Ruthless Gladiator's Touch of Defeat and Ruthless Gladiator's Baton of Light prices corrected
+UPDATE `npc_vendor` SET `ExtendedCost` = '3652' WHERE `item` IN ('70234', '70235');

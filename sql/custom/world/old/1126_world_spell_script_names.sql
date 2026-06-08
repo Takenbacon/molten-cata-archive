@@ -1,0 +1,1 @@
+REPLACE INTO `spell_script_names` VALUES ('5246', 'spell_warr_intimidating_shout');

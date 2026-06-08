@@ -1,0 +1,1 @@
+ALTER TABLE `arena_game_detail` ADD COLUMN `team_type` INT(10) UNSIGNED NOT NULL AFTER `deaths`; 

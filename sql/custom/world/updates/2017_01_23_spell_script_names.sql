@@ -1,0 +1,1 @@
+REPLACE INTO `spell_script_names` VALUES ('50334', 'spell_dru_berserk');

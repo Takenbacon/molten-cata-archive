@@ -1,0 +1,2 @@
+ALTER TABLE `guild` ADD COLUMN `challenges` INT(10) UNSIGNED DEFAULT '0';
+

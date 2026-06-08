@@ -1,0 +1,2 @@
+-- [SQL] Npcs - Hyjal Warden will no longer act as a mailbox
+UPDATE `creature_template` SET `faction_A` = '2309', `faction_H` = '2309', `npcflag` = '0', `mindmg` = '550', `maxdmg` = '950', `attackpower` = '36', `dmg_multiplier` = '7', `unit_flags` = '32768', `InhabitType` = '3' WHERE `entry` = '38915';

@@ -1,0 +1,1 @@
+UPDATE `spell_proc_event` SET `CustomChance`='10' WHERE (`entry`='95713');

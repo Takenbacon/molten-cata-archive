@@ -1,0 +1,2 @@
+ALTER TABLE `account` ADD COLUMN `roles` INT(11) NOT NULL DEFAULT '0';
+

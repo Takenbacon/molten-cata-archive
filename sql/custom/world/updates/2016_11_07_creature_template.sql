@@ -1,0 +1,2 @@
+UPDATE `creature_template` SET `spell1` = 88084, `ScriptName` = 'npc_pet_mage_mirror_image', unit_class = 8 WHERE `entry` = 47243;
+UPDATE `creature_template` SET `spell1` = 88082, `ScriptName` = 'npc_pet_mage_mirror_image', unit_class = 8 WHERE `entry` = 47244;

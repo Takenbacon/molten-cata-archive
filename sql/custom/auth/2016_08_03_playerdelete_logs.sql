@@ -1,0 +1,12 @@
+CREATE TABLE `playerdelete_logs` (
+	`realmid` TINYINT(3) UNSIGNED NULL DEFAULT NULL,
+	`date` TIMESTAMP NULL DEFAULT NULL,
+	`accountid` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`ip` VARCHAR(15) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	`name` VARCHAR(25) NULL DEFAULT NULL COLLATE 'latin1_swedish_ci',
+	`guid` INT(10) UNSIGNED NULL DEFAULT NULL,
+	`level` TINYINT(3) UNSIGNED NULL DEFAULT NULL
+)
+COMMENT='Player delete logs'
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB;

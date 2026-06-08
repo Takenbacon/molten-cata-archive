@@ -1,0 +1,2 @@
+-- [9277] Warsong Only: Death Knight - Acherus Deathcharger and Runeforging will also be available for Night Elves and Draeneis
+UPDATE `playercreateinfo_spell_custom` SET `racemask` = `racemask`|'1032' WHERE `spell` IN ('48778', '53428');

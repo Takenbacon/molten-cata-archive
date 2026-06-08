@@ -1,0 +1,9 @@
+DELETE FROM gameobject WHERE id=191301 AND map=732;
+DELETE FROM gameobject WHERE id=191302 AND map=732;
+DELETE FROM gameobject WHERE id=204853 AND map=732;
+DELETE FROM gameobject WHERE id=211054 AND map=732;
+DELETE FROM gameobject WHERE id=183988 AND map=732;
+DELETE FROM gameobject WHERE id=183987 AND map=732;
+DELETE FROM gameobject WHERE id=19390 AND map=732;
+DELETE FROM gameobject WHERE id=180605 AND map=732;
+DELETE FROM gameobject WHERE id=180744 AND map=732;

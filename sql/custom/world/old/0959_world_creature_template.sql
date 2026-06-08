@@ -1,0 +1,2 @@
+-- [SQL] Npcs - Kvaldir Bonesnapper damage corrected
+UPDATE `creature_template` SET `exp` = 3, `mindmg` = 436, `maxdmg` = 654, `attackpower` = 163, `baseattacktime` = 2000, `WDBVerified` = 15595 WHERE `entry` = 42057;

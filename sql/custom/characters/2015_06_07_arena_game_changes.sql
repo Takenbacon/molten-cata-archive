@@ -1,0 +1,2 @@
+ALTER TABLE `arena_game_detail` ADD COLUMN `team_id` INT(10) UNSIGNED NOT NULL AFTER `member_guid`; 
+ALTER TABLE `arena_game_summary` ADD COLUMN `winner_team_id` INT(10) UNSIGNED NOT NULL AFTER `end_time`, ADD COLUMN `winner_team_rating_change` INT(10) NOT NULL AFTER `winner_team_rating`, ADD COLUMN `loser_team_id` INT(10) UNSIGNED NOT NULL AFTER `winner_team_rating_change`, ADD COLUMN `loser_team_rating_change` INT(10) NOT NULL AFTER `loser_team_rating`; 

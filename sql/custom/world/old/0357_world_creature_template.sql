@@ -1,0 +1,3 @@
+-- [SQL] [Kysio's report] Npcs - Colin Swifthammer and Thelsamar Mountaineer faction corrected
+UPDATE `creature_template` SET `exp` = '3', `faction_A` = '12', `faction_H` = '12', `mindmg` = '500', `maxdmg` = '750', `attackpower` = '187', `dmg_multiplier` = '35' WHERE `entry` = '43043';
+UPDATE `creature_template` SET `faction_A` = '57', `faction_H` = '57', `mindmg` = '550', `maxdmg` = '950', `attackpower` = '36', `dmg_multiplier` = '7', `unit_flags` = '32768' WHERE `entry` = '51848';

@@ -1,0 +1,1 @@
+UPDATE quest_template SET specialflags = specialflags & ~1 WHERE id = 7846

@@ -1,0 +1,3 @@
+ALTER TABLE `character_spell_cooldown`
+  CHANGE COLUMN `time` `startTime` INT UNSIGNED NOT NULL DEFAULT 0,
+  ADD COLUMN `delay` INT UNSIGNED NOT NULL DEFAULT 0;

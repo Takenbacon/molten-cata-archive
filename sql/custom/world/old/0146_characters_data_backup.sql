@@ -1,0 +1,6 @@
+DROP TABLE IF EXISTS `data_backup`;
+CREATE TABLE `data_backup` (
+  `guid` INT UNSIGNED NOT NULL,
+  `data` LONGTEXT NOT NULL,
+  PRIMARY KEY (`guid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;

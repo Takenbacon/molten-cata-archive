@@ -1,0 +1,1 @@
+UPDATE `creature_template` SET `flags_extra`='2097728' WHERE (`entry`='416');
