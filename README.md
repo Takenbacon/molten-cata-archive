@@ -1,3 +1,7 @@
+Original Molten-WoW Cataclysm 4.3.4 source code for historical/archival purposes *only*. Last active development in ~2017.
+
+====================================================================================
+
 # ![logo](http://www.trinitycore.org/f/public/style_images/1_trinitycore.png) TrinityCore
 
 
